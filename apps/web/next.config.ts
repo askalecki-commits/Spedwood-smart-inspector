@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 // The admin panel is fully dynamic (every page depends on the signed-in user and RLS),
 // so Cache Components / partial prefetching are disabled on purpose.
@@ -13,6 +14,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: false,
   output: "standalone",
+  // trace from this app (not the monorepo root) so the standalone bundle is .next/standalone/server.js
+  outputFileTracingRoot: path.join(import.meta.dirname),
   serverExternalPackages: ["pdf-lib", "@pdf-lib/fontkit"],
   outputFileTracingIncludes: {
     "/api/**/*": ["./node_modules/dejavu-fonts-ttf/ttf/DejaVuSans.ttf", "./node_modules/dejavu-fonts-ttf/ttf/DejaVuSans-Bold.ttf"],

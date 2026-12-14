@@ -1,0 +1,16 @@
+# Web panel container. The database/auth/storage run on Supabase (Supabase Cloud, or a
+# self-hosted Supabase stack – see docs/INSTALL.md). Values come from .env (not committed).
+services:
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?set in .env}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?set in .env}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?set in .env}
+    environment:
+      # optional: enables invitation e-mails through Supabase Auth
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
