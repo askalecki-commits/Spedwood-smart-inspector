@@ -19,3 +19,6 @@ export function minutesAgo(v: string | null | undefined) {
   if (!v) return Infinity;
   return (Date.now() - new Date(v).getTime()) / 60000;
 }
+
+/** Current time for server-rendered comparisons (server components render once per request). */
+export function nowMs() { return Date.now(); }

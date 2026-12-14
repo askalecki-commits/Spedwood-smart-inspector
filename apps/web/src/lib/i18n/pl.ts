@@ -135,15 +135,15 @@ export const pl = {
   },
   structure: { title: "Struktura zakładu", departments: "Działy", locations: "Lokalizacje", assets: "Maszyny i urządzenia", shifts: "Zmiany", teams: "Zespoły",
     inventoryNo: "Nr ewidencyjny", manufacturer: "Producent", model: "Model", serial: "Nr seryjny", kind: "Typ", start: "Początek", end: "Koniec",
-    production: "Zmiana produkcyjna", members: "Członkowie" },
+    production: "Zmiana produkcyjna", members: "Członkowie", productionYear: "Rok produkcji", notes: "Uwagi", assetType: "Rodzaj", inspections: "Historia przeglądów", openIssues: "Otwarte niezgodności", linkedInstructions: "Instrukcje", linkedPoints: "Punkty kontrolne na maszynie", assetStatus: { in_service: "W eksploatacji", maintenance: "W serwisie", out_of_service: "Wyłączona", decommissioned: "Wycofana" }, },
   settings: { title: "Ustawienia", org: "Firma", antifraud: "Zabezpieczenia przed fikcyjnymi obchodami", minRatio: "Minimalny czas obchodu (% czasu przewidywanego)",
     minPoint: "Minimalny czas kontroli punktu (s)", minBetween: "Minimalny czas między punktami (s)",
     locationCheck: "Opcjonalna weryfikacja lokalizacji w chwili kontroli (bez ciągłego śledzenia)", retention: "Okresy przechowywania danych (RODO)",
     retentionMedia: "Zdjęcia i pliki (miesiące, puste = bez limitu)", retentionAudit: "Dziennik audytowy (miesiące, puste = bez limitu)",
     notifications: "Powiadomienia", upcoming: "Powiadomienie przed terminem (min)", escalation: "Eskalacja przeterminowanych działań co (h)",
-    profile: "Mój profil" },
-  notif: { title: "Powiadomienia", markRead: "Oznacz jako przeczytane", markAll: "Oznacz wszystkie" },
-  audit: { title: "Dziennik audytowy", action: "Operacja", table: "Obiekt", record: "Rekord", changes: "Zmiany" },
+    profile: "Mój profil", orgName: "Nazwa firmy", timezone: "Strefa czasowa", logo: "Logo firmy (PNG/JPG, używane w PDF i etykietach QR)", defaultLanguage: "Domyślny język", devices: "Urządzenia mobilne", lastSync: "Ostatnia synchronizacja", pending: "Oczekujące wpisy", },
+  notif: { empty: "Brak powiadomień", unreadOnly: "Tylko nieprzeczytane", title: "Powiadomienia", markRead: "Oznacz jako przeczytane", markAll: "Oznacz wszystkie" },
+  audit: { actor: "Wykonał", all: "Wszystkie obiekty", title: "Dziennik audytowy", action: "Operacja", table: "Obiekt", record: "Rekord", changes: "Zmiany" },
 };
 
 export type Dict = typeof pl;

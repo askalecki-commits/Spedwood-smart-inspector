@@ -9,7 +9,7 @@ export async function lookups(orgId: string) {
     s.from("assets").select("id, inventory_no, name").eq("org_id", orgId).eq("active", true).order("name"),
     s.from("checklist_templates").select("id, name").eq("org_id", orgId).eq("active", true).order("name"),
     s.from("instructions").select("id, doc_number, title").eq("org_id", orgId).order("doc_number"),
-    s.from("memberships").select("user_id, role, profiles(full_name, email)").eq("org_id", orgId).eq("active", true),
+    s.from("memberships").select("user_id, role, profiles!memberships_user_id_fkey(full_name, email)").eq("org_id", orgId).eq("active", true),
     s.from("teams").select("id, name").eq("org_id", orgId).order("name"),
     s.from("shifts").select("id, name").eq("org_id", orgId).eq("active", true).order("start_time"),
   ]);

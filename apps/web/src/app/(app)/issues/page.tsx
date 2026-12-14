@@ -6,7 +6,7 @@ import { lookups } from "@/lib/lookups";
 import { Badge, Button, Card, Field, Input, PageHeader, Select, Table, Td, Textarea } from "@/components/ui";
 import { FormMessage } from "@/components/form-message";
 import { PhotoUpload } from "@/components/photo-upload";
-import { fmtDateTime } from "@/lib/format";
+import { fmtDateTime, nowMs } from "@/lib/format";
 import { issueTone, priorityTone } from "@/lib/status";
 import { ISSUE_PRIORITIES, ISSUE_STATUSES } from "@/lib/types";
 import { createIssue } from "./actions";
@@ -22,7 +22,7 @@ export default async function Issues({ searchParams }: { searchParams: Promise<{
   if (st === "open_all") q = q.in("status", ["open", "in_progress", "resolved"]);
   else if ((ISSUE_STATUSES as readonly string[]).includes(st)) q = q.eq("status", st as "open");
   const [{ data }, lk] = await Promise.all([q, lookups(ctx.org.org_id)]);
-  const now = Date.now();
+  const now = nowMs();
   return (
     <>
       <PageHeader title={t.issues.title} />
