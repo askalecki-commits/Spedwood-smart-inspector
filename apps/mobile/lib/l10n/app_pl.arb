@@ -1,0 +1,166 @@
+{
+  "@@locale": "pl",
+  "appTitle": "SPEDWOOD Inspektor",
+  "email": "E-mail",
+  "password": "Hasło",
+  "signIn": "Zaloguj",
+  "signOut": "Wyloguj",
+  "loginFailed": "Nieprawidłowy e-mail lub hasło.",
+  "noOrganization": "Konto nie jest przypisane do żadnej firmy. Skontaktuj się z administratorem.",
+  "myWalks": "Moje obchody",
+  "noWalks": "Brak zaplanowanych obchodów w najbliższych 24 h.",
+  "syncNow": "Synchronizuj",
+  "lastSync": "Ostatnia synchronizacja: {time}",
+  "@lastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "never": "nigdy",
+  "pendingItems": "Do wysłania: {count}",
+  "@pendingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offline": "Tryb offline – dane zapisywane w telefonie",
+  "due": "Termin: {from} – {to}",
+  "@due": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "progress": "{done} z {total} punktów",
+  "@progress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scanPoint": "Skanuj kod QR punktu",
+  "scanHint": "Skieruj aparat na kod QR punktu kontrolnego. Kodów nie można wczytać z galerii.",
+  "unknownCode": "Nieznany kod – to nie jest kod punktu tej firmy.",
+  "notInWalk": "Punkt {code} nie należy do tego obchodu.",
+  "@notInWalk": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "wrongOrder": "Ta trasa wymaga kolejności. Następny punkt: {code}.",
+  "@wrongOrder": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyDone": "Punkt {code} został już skontrolowany w tym obchodzie.",
+  "@alreadyDone": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDenied": "Brak dostępu do aparatu. Zezwól na użycie aparatu w ustawieniach telefonu.",
+  "statusOk": "OK",
+  "statusNok": "NOK",
+  "statusNa": "Nie dotyczy",
+  "statusNeedsRepair": "Wymaga naprawy",
+  "statusCritical": "Krytyczne zagrożenie",
+  "skipPoint": "Pomiń punkt",
+  "skipReason": "Powód pominięcia (np. brak dostępu)",
+  "naReason": "Uzasadnienie „nie dotyczy”",
+  "comment": "Komentarz",
+  "takePhoto": "Zrób zdjęcie",
+  "photos": "Zdjęcia: {count}",
+  "@photos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveResult": "Zapisz wynik",
+  "resultSaved": "Zapisano w telefonie. Zostanie wysłane automatycznie.",
+  "finishWalk": "Zakończ obchód",
+  "finishIncomplete": "Brakuje {count} wymaganych punktów. Obchód zostanie zapisany jako niekompletny. Kontynuować?",
+  "@finishIncomplete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Anuluj",
+  "confirm": "Potwierdź",
+  "yes": "Tak",
+  "no": "Nie",
+  "required": "Wymagane",
+  "outOfRange": "Poza zakresem {min} – {max}",
+  "@outOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "signHere": "Podpisz palcem w polu poniżej",
+  "clear": "Wyczyść",
+  "scanCode": "Skanuj kod",
+  "settings": "Ustawienia",
+  "language": "Język",
+  "theme": "Motyw",
+  "themeSystem": "Systemowy",
+  "themeLight": "Jasny",
+  "themeDark": "Ciemny",
+  "rejectedTitle": "Odrzucone przez serwer",
+  "walkStatus": "Status: {status}",
+  "@walkStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "organization": "Firma",
+  "scope": "Zakres kontroli",
+  "reason_skip_reason_required": "Podaj powód pominięcia punktu.",
+  "reason_qr_mismatch": "Zeskanowany kod nie pasuje do punktu.",
+  "reason_qr_revoked": "Kod QR został unieważniony – zgłoś to przełożonemu.",
+  "reason_scan_required": "Wymagane zeskanowanie kodu aparatem.",
+  "reason_timestamps_required": "Brak czasu skanowania.",
+  "reason_invalid_timestamps": "Nieprawidłowy czas kontroli.",
+  "reason_na_reason_required": "Podaj uzasadnienie „nie dotyczy”.",
+  "reason_comment_required": "Przy NOK wymagany jest komentarz.",
+  "reason_photo_required": "Wymagane jest zdjęcie.",
+  "reason_required_answers_missing": "Odpowiedz na wszystkie wymagane pytania.",
+  "reason_ok_with_failed_answers": "Niektóre odpowiedzi są niezgodne – wynik nie może być OK.",
+  "reason_point_already_recorded": "Ten punkt został już zapisany z innego urządzenia.",
+  "reason_other": "Błąd: {code}",
+  "@reason_other": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}
