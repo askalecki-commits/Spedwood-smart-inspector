@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.2] – 2026-12-15
+
+### Zmieniono
+- Serwer panelu działa we Frankfurcie (`fra1`), obok bazy danych. Wcześniej działał w USA (`iad1`), przez co każde
+  kliknięcie czekało na kilka zapytań przez Atlantyk.
+
 ## [0.4.1] – 2026-12-15
 
 ### Naprawiono
