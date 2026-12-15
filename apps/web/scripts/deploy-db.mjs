@@ -6,7 +6,7 @@
  *   (same history table as the Supabase CLI, so `supabase db push` stays compatible).
  * - If DEMO_PASSWORD is set: loads the DEMO organization (supabase/seed.sql, once) and creates/updates the
  *   demo accounts with that password.
- * - Does nothing when no database URL is configured (local builds, CI).
+ * - Does nothing when no database URL is configured (local builds, CI) and on Vercel preview deployments.
  *
  * Env (provided by the Vercel ↔ Supabase integration): POSTGRES_URL_NON_POOLING or POSTGRES_URL,
  * NEXT_PUBLIC_SUPABASE_URL / SUPABASE_URL, SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY. Optional: DEMO_PASSWORD.
@@ -22,6 +22,12 @@ const DEMO_ORG = "5e0d0000-0000-4000-8000-000000000001";
 
 if (!dbUrl) {
   console.log("[deploy-db] no database URL configured – skipping database deployment");
+  process.exit(0);
+}
+// Preview deployments (pull requests) share the production database in the demo setup: never migrate it from an
+// unmerged branch. Set DEPLOY_DB_ON_PREVIEW=1 only when previews have their own database.
+if (process.env.VERCEL_ENV === "preview" && process.env.DEPLOY_DB_ON_PREVIEW !== "1") {
+  console.log("[deploy-db] preview deployment – skipping database deployment (set DEPLOY_DB_ON_PREVIEW=1 to enable)");
   process.exit(0);
 }
 

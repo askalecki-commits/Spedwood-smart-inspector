@@ -36,7 +36,8 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
   after schema change regenerate types: `npx supabase gen types typescript --local > apps/web/src/lib/database.types.ts`.
 - Web: `npm run typecheck && npm run lint && npm test && npm run build` (in apps/web).
 - Mobile: `flutter analyze && flutter test` (in apps/mobile); live sync test: `SSI_LIVE=1 ... flutter test test/live`.
-- Vercel build: `npm run vercel-build` = `scripts/deploy-db.mjs` (migrations + demo data if DEMO_PASSWORD) + `next build`.
+- Vercel build: `npm run vercel-build` = `scripts/deploy-db.mjs` (migrations + demo data if DEMO_PASSWORD) + `next build`. Skipped on
+  `VERCEL_ENV=preview` (PR previews share the prod DB) unless `DEPLOY_DB_ON_PREVIEW=1`.
 - E2E: `node scripts/e2e-local.mjs` (needs running stack, demo users, web on :3000).
 - In this cloud container: start dockerd manually; set `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`.
 
