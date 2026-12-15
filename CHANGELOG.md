@@ -1,6 +1,20 @@
 # Changelog
 
-## [0.3.0] – 2026-12-15 – Raporty i asystent AI
+## [0.4.0] – 2026-12-15 – Oznaczanie zdjęć i instrukcje na telefonie (Safari)
+
+### Dodano
+- Edytor oznaczeń zdjęć w widoku obchodu (`/inspect`): strzałka, ramka, koło, tekst, numerowane znaczniki,
+  4 kolory, cofnij. Oznaczenia są wtapiane w zdjęcie przed wysłaniem; „Bez oznaczeń” zostawia oryginał.
+- Instrukcje dla pracownika na telefonie: `/inspect/instructions` (lista, wyszukiwanie, filtr maszyny),
+  `/inspect/instructions/<id>` (zatwierdzona rewizja, potwierdzenie zapoznania), `/inspect/scan` (skan dowolnego kodu firmy).
+- Kod QR otwarty przez pracownika prowadzi do widoku telefonu: instrukcja, instrukcje maszyny lub instrukcja punktu.
+- W obchodzie punkt z przypisaną instrukcją ma przycisk otwierający instrukcję.
+
+### Zmieniono
+- Pracownik bez dostępu do pulpitu trafia na `/inspect` zamiast `/walks`.
+- Build podglądów (PR) na Vercelu nie wdraża już migracji do wspólnej bazy.
+
+ – 2026-12-15 – Raporty i asystent AI
 
 ### Dodano
 - **Raporty** (`/reports`, uprawnienie `reports.view`): okres i dział, wskaźniki obchodów, kontroli i niezgodności,

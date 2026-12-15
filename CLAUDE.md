@@ -21,6 +21,9 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
 
 - Web field view `(field)/inspect` mirrors walk validation in `apps/web/src/lib/field-rules.ts` – third copy of the
   reason codes (server, mobile `rules.dart`, web). Offline queue: `src/lib/field-queue.ts` (IndexedDB).
+- Field photo markup: pure drawing in `src/lib/annotate.ts` (unit-tested with a recording ctx), UI in
+  `components/field/photo-annotator.tsx` (marks burned into the JPEG). Field instruction views: `(field)/inspect/instructions`,
+  `/inspect/scan`; `/q/<token>` sends field users (walks.execute without instructions.edit/control_points.manage) there.
 - Tailwind v4 + Turbopack needs `turbopack.rules['*.css']` in `next.config.ts`; without it the build ships unstyled CSS
   and E2E still passes – check a screenshot after touching build config.
 - Env names: ANON||PUBLISHABLE and SERVICE_ROLE||SECRET (see `src/lib/env.ts`) so the Vercel↔Supabase integration works.

@@ -27,7 +27,7 @@ const PERIODS = { today: 1, "7": 7, "30": 30 } as const;
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const ctx = await requireContext();
-  if (!can(ctx, "reports.view") && !can(ctx, "walks.view_all")) redirect("/walks");
+  if (!can(ctx, "reports.view") && !can(ctx, "walks.view_all")) redirect(can(ctx, "walks.execute") ? "/inspect" : "/walks");
   const t = getDict(ctx.lang);
   const sp = await searchParams;
   const p = (sp.p && sp.p in PERIODS ? sp.p : "today") as keyof typeof PERIODS;

@@ -13,10 +13,13 @@ jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na
 - Raporty PDF / Excel / CSV, Pareto, trend tygodniowy.
 - Asystent AI: szkic instrukcji z notatek i zdjęć, tłumaczenia, propozycje checklist (zatwierdza zawsze człowiek).
 
+## Etap 2 (część) – oznaczanie zdjęć i instrukcje w wersji Safari ✅ (2026-12-15)
+- Edytor oznaczeń zdjęć i instrukcje z potwierdzeniem zapoznania w widoku telefonu (`/inspect`).
+
 ## Etap 2 – powiadomienia, edytor zdjęć, instrukcje w aplikacji
 - Push FCM (Android) i APNs przez FCM (iOS): funkcja Edge rozsyłająca `notifications` z `push_status = 'pending'`.
-- Edytor zdjęć: strzałki, obszary, tekst, numeracja, kadrowanie, oznaczenie zagrożeń, porównanie OK/NOK.
-- Podgląd instrukcji w aplikacji mobilnej po zeskanowaniu kodu instrukcji/maszyny, potwierdzenie zapoznania na telefonie.
+- Edytor zdjęć w aplikacji Flutter (w wersji Safari już jest); dalej: kadrowanie, porównanie OK/NOK.
+- Podgląd instrukcji i potwierdzenie zapoznania w aplikacji Flutter (w wersji Safari już jest); instrukcje offline.
 - Tworzenie punktu kontrolnego z telefonu (zdjęcie miejsca, lokalizacja, automatyczny QR).
 - Wideo w instrukcjach (nagrywanie w aplikacji).
 
