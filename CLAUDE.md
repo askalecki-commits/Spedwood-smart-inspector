@@ -26,6 +26,8 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
   `/inspect/scan`; `/q/<token>` sends field users (walks.execute without instructions.edit/control_points.manage) there.
 - Tailwind v4 + Turbopack needs `turbopack.rules['*.css']` in `next.config.ts`; without it the build ships unstyled CSS
   and E2E still passes – check a screenshot after touching build config.
+- `apps/web/vercel.json` pins functions to `fra1` (same region as the Supabase DB in Frankfurt); Vercel's default iad1
+  made every page several transatlantic DB round trips (seconds per click).
 - Env names: ANON||PUBLISHABLE and SERVICE_ROLE||SECRET (see `src/lib/env.ts`) so the Vercel↔Supabase integration works.
 
 - AI: `src/lib/ai-core.ts` is pure (takes a model) and tested with `MockLanguageModelV4` from `ai/test`; server glue in

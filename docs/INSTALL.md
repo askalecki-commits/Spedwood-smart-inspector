@@ -6,6 +6,7 @@
 2. **Root Directory**: `apps/web`. Zmienna środowiskowa `DEMO_PASSWORD` (min. 12 znaków) – hasło kont demo.
    Bez niej baza dostaje tylko schemat, bez danych demo.
 3. W projekcie Vercel: **Storage → Create Database → Supabase** (region Frankfurt, plan Free) → podłącz do projektu.
+   Panel działa w regionie `fra1` (plik `apps/web/vercel.json`) – baza musi być w tym samym regionie (Frankfurt), inaczej strony będą wolne.
    Integracja sama ustawia `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`,
    `POSTGRES_URL_NON_POOLING` itd. – nic nie wklejasz ręcznie.
 4. **Redeploy**. Skrypt `vercel-build` (`scripts/deploy-db.mjs`) wdraża migracje, dane demo i konta
