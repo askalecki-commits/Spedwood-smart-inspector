@@ -18,6 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     { href: "/dashboard", label: t.nav.dashboard, perm: "reports.view" },
     { href: "/inspect", label: t.field.nav, perm: "walks.execute" },
     { href: "/walks", label: t.nav.walks },
+    { href: "/reports", label: t.reports.nav, perm: "reports.view" },
     { href: "/issues", label: t.nav.issues },
     { href: "/instructions", label: t.nav.instructions },
     { href: "/control-points", label: t.nav.controlPoints },

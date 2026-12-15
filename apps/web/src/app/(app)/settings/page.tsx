@@ -7,6 +7,8 @@ import { FormMessage } from "@/components/form-message";
 import { PhotoUpload } from "@/components/photo-upload";
 import { savePreferences } from "../actions";
 import { saveOrganization, saveOrgSettings } from "./actions";
+import { aiAvailable, aiDailyLimit, aiModel, aiUsageToday } from "@/lib/ai";
+import { Notice } from "@/components/ui";
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ error?: string; ok?: string }> }) {
   const ctx = await requireContext();
@@ -58,6 +60,17 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           </Card>
         )}
 
+        {manageSettings && (
+          <Card title={t.ai.status}>
+            {aiAvailable() ? (
+              <dl className="grid grid-cols-2 gap-2 text-sm">
+                <dt className="text-muted">{t.ai.model}</dt><dd className="font-mono">{aiModel()}</dd>
+                <dt className="text-muted">{t.ai.usageToday}</dt><dd>{await aiUsageToday(supabase, org)} / {aiDailyLimit()}</dd>
+              </dl>
+            ) : <Notice tone="warn">{t.ai.notConfigured}</Notice>}
+            <p className="mt-2 text-xs text-muted">{t.ai.humanReview}</p>
+          </Card>
+        )}
         {manageSettings && st && (
           <Card title={s.antifraud} className="xl:col-span-2">
             <form action={saveOrgSettings} className="grid gap-3 md:grid-cols-2">

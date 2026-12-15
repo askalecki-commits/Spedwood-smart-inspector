@@ -26,6 +26,15 @@ zatwierdzenia** → zatwierdza osoba z uprawnieniem. Instrukcje BHP, awaryjne, o
 szkice AI musi zatwierdzić **inna osoba** niż autor. Po zatwierdzeniu: PDF A4/A3 z logo i kodem QR,
 potwierdzenia zapoznania pracowników. Zmiana = nowa rewizja (historia zachowana).
 
+### Asystent AI (jeśli włączony)
+- W instrukcji (szkic lub odrzucona rewizja): karta **Asystent AI** – wpisz notatki, dodaj do 3 zdjęć, AI wypełni
+  cel, zagrożenia, środki ochrony i kroki. Zastępuje bieżącą treść szkicu (przed tym pyta).
+- **Tłumaczenie**: tworzy nową instrukcję-szkic z numerem `<numer>-EN/UK/DE`; kroki i zdjęcia są zachowane.
+- W checkliście: **Zaproponuj pozycje** – AI dopisuje pozycje na końcu, do sprawdzenia i poprawienia.
+- Wszystko z AI jest oznaczone „AI” i **musi zatwierdzić inna osoba niż autor** – także instrukcje spoza BHP.
+  AI nie deklaruje zgodności z normami; zawsze sprawdź dane techniczne, przepisy i środki ochrony.
+- Ustawienia → **Asystent AI**: model, liczba zapytań dziś i limit dobowy.
+
 ## Codzienna praca
 - **Pulpit**: obchody zaplanowane / w toku / wykonane / pominięte, niezgodności, ostatnie skany, wykonanie w czasie,
   ostatnia synchronizacja urządzeń. Odświeża się na żywo.
@@ -34,6 +43,8 @@ potwierdzenia zapoznania pracowników. Zmiana = nowa rewizja (historia zachowana
 - **Niezgodności**: NOK / wymaga naprawy / krytyczne z obchodu tworzą zgłoszenie automatycznie. Przypisz osobę i
   termin, opisz przyczynę (5 x Dlaczego), działania korygujące i zapobiegawcze, zdjęcia po naprawie; zamknięcie
   wymaga weryfikacji. Przeterminowane eskalują się automatycznie. Powtarzające się (90 dni) są oznaczone.
+- **Raporty**: wybierz okres (do 400 dni) i dział. Wskaźniki obchodów, kontroli i niezgodności, Pareto punktów i
+  działów, trend NOK tydzień po tygodniu. Eksport: PDF (podsumowanie), Excel (wszystkie arkusze), CSV.
 - **Dziennik audytowy**: kto, co i kiedy zmienił (filtr po obiekcie).
 
 ## Dane DEMO

@@ -25,12 +25,19 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
   and E2E still passes – check a screenshot after touching build config.
 - Env names: ANON||PUBLISHABLE and SERVICE_ROLE||SECRET (see `src/lib/env.ts`) so the Vercel↔Supabase integration works.
 
+- AI: `src/lib/ai-core.ts` is pure (takes a model) and tested with `MockLanguageModelV4` from `ai/test`; server glue in
+  `src/lib/ai.ts` + `app/(app)/ai-actions.ts`. Model = `AI_GATEWAY_MODEL` (no hardcoded IDs); AI UI hidden when unset.
+  `ai_generated` is sticky (trigger) and forces four-eyes approval.
+- Reports: data from RPC `report_summary`; exports in `app/api/reports/export/route.ts`. Excel sheet names must pass
+  `safe()` (no `*?:\/[]`, ≤31 chars) or exceljs throws.
+
 ## Commands
 - DB: `npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,mailpit`; `npx supabase test db`;
   after schema change regenerate types: `npx supabase gen types typescript --local > apps/web/src/lib/database.types.ts`.
 - Web: `npm run typecheck && npm run lint && npm test && npm run build` (in apps/web).
 - Mobile: `flutter analyze && flutter test` (in apps/mobile); live sync test: `SSI_LIVE=1 ... flutter test test/live`.
-- Vercel build: `npm run vercel-build` = `scripts/deploy-db.mjs` (migrations + demo data if DEMO_PASSWORD) + `next build`.
+- Vercel build: `npm run vercel-build` = `scripts/deploy-db.mjs` (migrations + demo data if DEMO_PASSWORD) + `next build`. Skipped on
+  `VERCEL_ENV=preview` (PR previews share the prod DB) unless `DEPLOY_DB_ON_PREVIEW=1`.
 - E2E: `node scripts/e2e-local.mjs` (needs running stack, demo users, web on :3000).
 - In this cloud container: start dockerd manually; set `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`.
 
