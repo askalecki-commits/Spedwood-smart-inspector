@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web – typecheck, lint, unit tests, build
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-not-a-secret
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+
+  mobile:
+    name: Mobile – analyze, unit tests
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/domain_test.dart test/sync_test.dart
+
+  integration:
+    name: Database tests + end-to-end on a local Supabase stack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: npm ci
+      - name: Start Supabase (migrations + demo seed)
+        run: npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,mailpit
+      - name: pgTAP tests (RLS, sync, anti-fraud, schedules, workflow)
+        run: npx supabase test db
+      - name: Export local keys
+        run: |
+          npx supabase status -o env > /tmp/sb.env
+          echo "SUPABASE_ANON_KEY=$(grep '^ANON_KEY=' /tmp/sb.env | cut -d'"' -f2)" >> "$GITHUB_ENV"
+          echo "::add-mask::$(grep '^SERVICE_ROLE_KEY=' /tmp/sb.env | cut -d'"' -f2)"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$(grep '^SERVICE_ROLE_KEY=' /tmp/sb.env | cut -d'"' -f2)" >> "$GITHUB_ENV"
+          PW="ci-$(openssl rand -hex 12)"; echo "::add-mask::$PW"; echo "DEMO_PASSWORD=$PW" >> "$GITHUB_ENV"
+      - name: Demo users
+        run: SUPABASE_URL=http://127.0.0.1:54321 node scripts/create-demo-users.mjs
+      - name: Build and start web
+        working-directory: apps/web
+        run: |
+          npm ci
+          NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 NEXT_PUBLIC_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY NEXT_PUBLIC_APP_URL=http://localhost:3000 npm run build
+          cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
+          (PORT=3000 node .next/standalone/server.js > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/login > /dev/null && break; sleep 1; done
+      - name: End-to-end (API + panel)
+        run: node scripts/e2e-local.mjs
+      - name: Mobile sync code against the live stack
+        working-directory: apps/mobile
+        run: flutter pub get && SSI_LIVE=1 flutter test test/live
+      - if: failure()
+        run: tail -100 /tmp/web.log || true

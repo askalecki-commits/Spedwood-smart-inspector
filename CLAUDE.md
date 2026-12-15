@@ -1,0 +1,31 @@
+# CLAUDE.md – working notes for AI agents
+
+Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps/web` (Next.js 16 admin panel),
+`apps/mobile` (Flutter field app), `scripts/` (demo users, local E2E), `docs/`.
+
+## Rules from the product owner
+- No secrets in code. Config via env (`.env.local`, `--dart-define`). Never commit `.env*` (except `.env.example`).
+- No fake features, dead buttons or simulated integrations. Do not present untested code as working; record
+  what was verified in PROJECT_STATUS.md.
+- QR payload = `${APP_URL}/q/<token>` only. AI must never approve safety procedures (four-eyes enforced in DB).
+- No continuous location tracking. No ISO compliance claims.
+- User-facing text: Polish source + EN/UK/DE (web: `src/lib/i18n/*.ts`, typed by `Dict`; mobile: `lib/l10n/*.arb`).
+
+## Architecture invariants
+- Every table has `org_id` + RLS. Permission checks: `app.has_perm(org, perm)`; matrix in `role_permissions`.
+- Walk results are written ONLY through `public.sync_walk(p jsonb)` (idempotent by `client_uuid`). Server validation
+  reason codes are mirrored in `apps/mobile/lib/domain/rules.dart` – keep them in sync.
+- Storage bucket `media` is private; object paths start with `<org_id>/`.
+- Next.js: read `apps/web/node_modules/next/dist/docs/` before using framework APIs (v16: `proxy.ts`, async params).
+  Flutter: use `package:material_ui` (the `flutter/material.dart` import is deprecated in this SDK).
+
+## Commands
+- DB: `npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,mailpit`; `npx supabase test db`;
+  after schema change regenerate types: `npx supabase gen types typescript --local > apps/web/src/lib/database.types.ts`.
+- Web: `npm run typecheck && npm run lint && npm test && npm run build` (in apps/web).
+- Mobile: `flutter analyze && flutter test` (in apps/mobile); live sync test: `SSI_LIVE=1 ... flutter test test/live`.
+- E2E: `node scripts/e2e-local.mjs` (needs running stack, demo users, web on :3000).
+- In this cloud container: start dockerd manually; set `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`.
+
+## After each stage
+Update PROJECT_STATUS.md, README.md, ROADMAP.md, CHANGELOG.md and this file; run all tests.

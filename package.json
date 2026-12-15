@@ -1,0 +1,12 @@
+{
+  "name": "spedwood-smart-inspector",
+  "version": "1.0.0",
+  "description": "SPEDWOOD Smart Inspector monorepo",
+  "scripts": {
+    "test": "supabase test db"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
+  },
+  "private": true
+}
