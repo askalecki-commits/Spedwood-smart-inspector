@@ -33,6 +33,10 @@
   (kolejka w IndexedDB). Safari może skasować dane strony po ok. 7 dniach nieużywania – niewysłane wpisy
   trzeba wysłać wcześniej (aplikacja pokazuje licznik „Do wysłania”).
 
+## Wdrożenie demo (2026-12-15)
+Projekt Vercel (plan Hobby) z bazą Supabase Free we Frankfurcie, podłączoną przez integrację Vercel Marketplace.
+Każdy push do `main` wdraża panel i migracje bazy automatycznie.
+
 ## Kody QR – ważne ograniczenie
 Statyczny kod QR można skopiować (sfotografować i wydrukować). System to utrudnia i wykrywa (skan tylko aparatem
 w aplikacji, czasy skanów, minimalne czasy, nietypowa kolejność, pytania losowe, opcjonalne zdjęcie, wymiana kodów),
