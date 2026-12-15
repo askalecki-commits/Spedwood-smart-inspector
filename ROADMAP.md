@@ -5,6 +5,10 @@ Logowanie, użytkownicy i zaproszenia, role i uprawnienia (RLS), struktura zakł
 i zatwierdzaniem, punkty kontrolne, kody QR, checklisty, trasy i harmonogramy obchodów, wykonywanie obchodów offline,
 niezgodności (CAPA, 5 x Dlaczego), pulpit kierownika, dziennik audytowy, dane DEMO.
 
+## Etap 1.1 – obchody w przeglądarce telefonu ✅ (2026-12-15)
+Widok `/inspect` dla Safari/Chrome (skan QR aparatem, zdjęcia, kolejka offline), wdrożenie Vercel + Supabase
+jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na fizycznym iPhonie.
+
 ## Etap 2 – powiadomienia, edytor zdjęć, instrukcje w aplikacji
 - Push FCM (Android) i APNs przez FCM (iOS): funkcja Edge rozsyłająca `notifications` z `push_status = 'pending'`.
 - Edytor zdjęć: strzałki, obszary, tekst, numeracja, kadrowanie, oznaczenie zagrożeń, porównanie OK/NOK.

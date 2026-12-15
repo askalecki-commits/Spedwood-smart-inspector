@@ -1,4 +1,4 @@
-# Status projektu – 2026-12-14, etap 1 (MVP)
+# Status projektu – 2026-12-15, etap 1 (MVP) + wersja przeglądarkowa dla iPhone'a
 
 ## Co działa i jak to sprawdzono
 
@@ -13,6 +13,8 @@
 | Obraz Docker panelu | gotowe | zbudowany lokalnie, E2E przechodzi na kontenerze |
 | Aplikacja mobilna – logika offline i synchronizacji | gotowe | `flutter analyze` bez uwag, 23 testy jednostkowe, test synchronizacji na żywym serwerze (wysyłka zdjęć, idempotencja, zamknięcie obchodu, utworzenie niezgodności) |
 | Aplikacja mobilna – ekrany, aparat, skaner | napisane, **nieuruchomione na urządzeniu** | patrz niżej |
+| Obchody w przeglądarce telefonu (`/inspect`, Safari na iPhonie) | gotowe | test Playwright w emulacji iPhone 13 (WebKit-podobny widok, sztuczna kamera): logowanie pracownika, skan QR aparatem, blokada NOK bez komentarza, NOK ze zdjęciem → niezgodność na serwerze, zapis bez sieci i wysyłka po powrocie, zakończenie niepełnego obchodu z flagami anty-fraud. 4 testy vitest reguł walidacji. **Nie sprawdzono na fizycznym iPhonie.** |
+| Automatyczne wdrożenie bazy przy buildzie Vercel (`scripts/deploy-db.mjs`) | gotowe | uruchomione na pustej bazie: 6 migracji, dane demo, 11 kont; drugie uruchomienie bez zmian; E2E przechodzi na tak wdrożonej bazie |
 
 ## Czego NIE dało się sprawdzić w tym środowisku
 
@@ -24,7 +26,12 @@
   (lista, licznik, realtime). Kolumny `push_status` i tabela `devices.push_token` są przygotowane – etap 2.
 - **Wysyłka e-maili z zaproszeniami** działa tylko po ustawieniu `SUPABASE_SERVICE_ROLE_KEY` i SMTP w Supabase;
   bez tego panel pokazuje link i kod jednorazowy do przekazania osobiście (to przetestowano).
-- **Wygląd stron w przeglądarce** – E2E sprawdza odpowiedzi serwera i brak błędów, nie oglądano zrzutów ekranu.
+- **Wygląd stron – poprawka 2026-12-15.** W etapie 1 panel był budowany **bez stylów** (brak reguły Tailwind dla
+  Turbopack w `next.config.ts`); testy E2E tego nie wykryły, bo sprawdzały tylko odpowiedzi serwera. Naprawione,
+  wygląd sprawdzony na zrzutach ekranu (iPhone: logowanie, obchód, formularz punktu; komputer: pulpit).
+- **Wersja przeglądarkowa (Safari)** nie ma powiadomień push, a pracy bez sieci używa tylko w otwartym obchodzie
+  (kolejka w IndexedDB). Safari może skasować dane strony po ok. 7 dniach nieużywania – niewysłane wpisy
+  trzeba wysłać wcześniej (aplikacja pokazuje licznik „Do wysłania”).
 
 ## Kody QR – ważne ograniczenie
 Statyczny kod QR można skopiować (sfotografować i wydrukować). System to utrudnia i wykrywa (skan tylko aparatem
