@@ -45,5 +45,11 @@ System wspiera dokumentowanie procesów (instrukcje, audyty, niezgodności, dzia
 zgodności z ISO 9001 / 14001 / 45001 ani certyfikacji**. Ocena zgodności należy do zakładu i jednostki certyfikującej.
 
 ## AI
-Treści wygenerowane przez AI (etap 4) są oznaczane `ai_generated` i wymagają zatwierdzenia przez drugą osobę –
-AI nie może samodzielnie zatwierdzić procedury bezpieczeństwa (wymuszone w bazie).
+Treści wygenerowane przez AI są oznaczane `ai_generated` i wymagają zatwierdzenia przez drugą osobę –
+AI nie może samodzielnie zatwierdzić procedury bezpieczeństwa (wymuszone w bazie). Znacznika nie da się zdjąć
+(trigger `app.sticky_ai_flag`), więc edycja szkicu nie „wybiela” jego pochodzenia.
+- Klucz AI nie jest w kodzie: na Vercelu OIDC, poza nim `AI_GATEWAY_API_KEY` w zmiennych środowiskowych.
+- Każde zapytanie jest zapisywane w `ai_requests` (kto, rodzaj, model, tokeny, wynik) – bez treści; wpisów nie
+  można zmienić ani usunąć. Limit dobowy na firmę (`AI_DAILY_LIMIT`).
+- Do modelu trafiają tylko dane wpisane w formularzu (notatki, zdjęcia, treść tłumaczonej instrukcji) – nie wysyłaj
+  danych osobowych. Dostawca modelu zależy od wybranego `AI_GATEWAY_MODEL`.

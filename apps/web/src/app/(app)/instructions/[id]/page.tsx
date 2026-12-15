@@ -14,6 +14,11 @@ import { revisionTone } from "@/lib/status";
 import { MetaFields } from "../meta-fields";
 import { ContentEditor } from "./content-editor";
 import { InstructionView } from "./instruction-view";
+import { aiAvailable } from "@/lib/ai";
+import { AiForm } from "@/components/ai/ai-forms";
+import { aiDraftInstruction, aiTranslateInstruction } from "../../ai-actions";
+import { LANGUAGES, LANGUAGE_NAMES } from "@/lib/i18n";
+import { Select, Textarea } from "@/components/ui";
 import { acknowledge, approveRevision, newRevision, rejectRevision, saveInstruction, submitRevision } from "../actions";
 
 export default async function InstructionPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ edit?: string; error?: string; ok?: string }> }) {
@@ -25,6 +30,7 @@ export default async function InstructionPage({ params, searchParams }: { params
   const { data: ins } = await supabase.from("instructions").select("*, departments(name), assets(inventory_no, name), responsible:profiles!instructions_responsible_user_id_fkey(full_name)").eq("id", id).maybeSingle();
   if (!ins) notFound();
   const editor = can(ctx, "instructions.edit");
+  const ai = aiAvailable();
   const { data: revs } = await supabase.from("instruction_revisions")
     .select("id, revision_no, status, content, change_note, ai_generated, created_at, approved_at, rejected_reason, created_by, approver:profiles!instruction_revisions_approved_by_fkey(full_name), author:profiles!instruction_revisions_created_by_fkey(full_name)")
     .eq("instruction_id", id).order("revision_no", { ascending: false });
@@ -51,8 +57,18 @@ export default async function InstructionPage({ params, searchParams }: { params
           {editor && sp.edit && <LinkButton href={`/instructions/${id}`} variant="secondary">{t.common.back}</LinkButton>}
           <Link href="/instructions" className="self-center underline">{t.nav.instructions}</Link>
         </>} />
-      <div className="mb-4 space-y-2"><FormMessage sp={sp} okText={t.common.saved} />{ins.is_demo && <Notice tone="warn">{t.common.demoNotice}</Notice>}</div>
+      <div className="mb-4 space-y-2"><FormMessage sp={sp} okText={sp.ok === "ai" ? t.ai.done : t.common.saved} />{ins.is_demo && <Notice tone="warn">{t.common.demoNotice}</Notice>}</div>
 
+      {sp.edit && editor && open && lk && ai && open.status !== "in_review" && (
+        <Card title={`✨ ${t.ai.title}`} className="mb-4">
+          <AiForm action={aiDraftInstruction} label={t.ai.draftInstruction} working={t.ai.working} photosLabel={t.ai.photos}
+            confirmText={content.steps.length || content.purpose ? t.ai.replaceWarning : undefined}>
+            <input type="hidden" name="id" value={id} />
+            <Field label={t.ai.notes}><Textarea name="notes" rows={4} maxLength={6000} /></Field>
+          </AiForm>
+          <p className="mt-2 text-xs text-muted">{t.ai.humanReview}</p>
+        </Card>
+      )}
       {sp.edit && editor && open && lk ? (
         <form action={saveInstruction} className="space-y-4">
           <input type="hidden" name="id" value={id} /><input type="hidden" name="revision_id" value={open.status === "in_review" ? "" : open.id} />
@@ -92,6 +108,17 @@ export default async function InstructionPage({ params, searchParams }: { params
                       <Input name="reason" placeholder={t.common.reason} required /><Button variant="danger" className="w-full" type="submit">{t.instr.reject}</Button></form>
                   </div>
                 )}
+              </Card>
+            )}
+            {editor && ai && shown && (
+              <Card title={`✨ ${t.ai.translate}`}>
+                <AiForm action={aiTranslateInstruction} label={t.ai.translateBtn} working={t.ai.working}>
+                  <input type="hidden" name="id" value={id} />
+                  <Field label={t.ai.translateTo}>
+                    <Select name="target">{LANGUAGES.filter((l) => l !== ins.language).map((l) => <option key={l} value={l}>{LANGUAGE_NAMES[l]}</option>)}</Select>
+                  </Field>
+                </AiForm>
+                <p className="mt-2 text-xs text-muted">{t.ai.translateHint}</p>
               </Card>
             )}
             {editor && !open && (

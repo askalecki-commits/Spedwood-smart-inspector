@@ -11,6 +11,7 @@ PostgreSQL 17 (Supabase). Migracje w `supabase/migrations`, testy w `supabase/te
 | Kontrola | checklist_templates, checklist_items, control_points, qr_codes |
 | Obchody | walk_types, walk_templates, walk_template_points, walk_schedules, walks, walk_point_results |
 | Działania | issues, notifications, devices, audit_log |
+| AI | ai_requests (dziennik zapytań AI, tylko dopisywanie) |
 
 ## Najważniejsze funkcje RPC
 | Funkcja | Kto | Co robi |
@@ -25,6 +26,7 @@ PostgreSQL 17 (Supabase). Migracje w `supabase/migrations`, testy w `supabase/te
 | `create_invitation`, `accept_invitation` | admin / zapraszany | zaproszenia (token i kod przechowywane jako skrót SHA-256) |
 | `dashboard_summary(org, from, to)` | kierownik | wskaźniki pulpitu |
 | `device_heartbeat(...)` | aplikacja | ostatnia synchronizacja urządzenia |
+| `report_summary(org, from, to, dept)` | uprawnienie reports.view | dane raportu: wskaźniki, Pareto, trend tygodniowy, listy (do 2000 wierszy, okres ≤ 400 dni) |
 
 ## Zadania cykliczne (pg_cron)
 - co 10 min: generowanie obchodów z harmonogramów (48 h naprzód),

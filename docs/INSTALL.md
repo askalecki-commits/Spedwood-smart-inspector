@@ -15,6 +15,17 @@
 
 Dla produkcji: nie ustawiaj `DEMO_PASSWORD` (lub usuń konta demo) i przejdź na płatne plany zgodnie z [COSTS.md](COSTS.md).
 
+<a id="ai"></a>
+### Asystent AI (opcjonalnie)
+Zapytania idą przez Vercel AI Gateway. Ustaw w projekcie Vercel (Settings → Environment Variables):
+- `AI_GATEWAY_MODEL` – identyfikator modelu w postaci `dostawca/model`, wybrany z listy
+  https://vercel.com/ai-gateway/models (model obsługujący obrazy, jeśli chcesz szkice ze zdjęć);
+- opcjonalnie `AI_DAILY_LIMIT` – maks. zapytań AI na firmę na dobę (domyślnie 100).
+
+Na Vercelu uwierzytelnienie działa automatycznie (OIDC). Poza Vercelem ustaw `AI_GATEWAY_API_KEY` (klucz z
+zakładki AI Gateway). Zapytania zużywają kredyty AI Gateway na koncie zespołu – właściciel konta musi je
+włączyć/opłacić w panelu Vercel. Po zmianie zmiennych: **Redeploy**. Bez `AI_GATEWAY_MODEL` funkcje AI są ukryte.
+
 ## 1. Środowisko lokalne (programista)
 Patrz [README](../README.md#szybki-start-lokalnie). Supabase CLI uruchamia całą bazę w Dockerze,
 stosuje migracje i dane DEMO.

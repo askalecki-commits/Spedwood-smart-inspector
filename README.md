@@ -13,6 +13,9 @@ z izolacją firm (multi-tenant).
 Pracownik może też wykonywać obchody w przeglądarce telefonu (np. Safari na iPhonie) pod adresem `/inspect` –
 bez instalowania aplikacji. Wdrożenie jednym kliknięciem: [docs/INSTALL.md](docs/INSTALL.md#0-najprościej-vercel--supabase-link-do-otwarcia-na-telefonie).
 
+Raporty PDF / Excel / CSV są w menu **Raporty**. Asystent AI (szkice instrukcji, tłumaczenia, propozycje checklist –
+zawsze zatwierdza człowiek) włącza się zmienną `AI_GATEWAY_MODEL` – patrz [docs/INSTALL.md](docs/INSTALL.md#ai).
+
 Status etapu i to, co zostało (a co nie zostało) przetestowane: **[PROJECT_STATUS.md](PROJECT_STATUS.md)**.
 
 ## Szybki start (lokalnie)

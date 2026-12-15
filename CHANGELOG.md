@@ -1,6 +1,17 @@
 # Changelog
 
-## [0.2.0] – 2026-12-15 – Obchody w przeglądarce telefonu (iPhone / Safari)
+## [0.3.0] – 2026-12-15 – Raporty i asystent AI
+
+### Dodano
+- **Raporty** (`/reports`, uprawnienie `reports.view`): okres i dział, wskaźniki obchodów, kontroli i niezgodności,
+  Pareto punktów i działów, trend NOK tydzień po tygodniu, listy obchodów i niezgodności. Eksport PDF (A4, logo),
+  Excel (6 arkuszy z filtrami) i CSV (UTF-8, średnik, ochrona przed formułami). Funkcja bazy `report_summary`.
+- **Asystent AI** (Vercel AI Gateway, model z `AI_GATEWAY_MODEL`): szkic instrukcji z notatek i zdjęć, tłumaczenie
+  instrukcji na EN/UK/DE (nowa instrukcja-szkic), propozycje pozycji checklisty. Limit `AI_DAILY_LIMIT` zapytań na
+  firmę na dobę, dziennik `ai_requests`, status w Ustawieniach. Bez konfiguracji funkcje AI są ukryte.
+- Baza: znacznik `ai_generated` nie może zostać zdjęty; szkic AI zatwierdza zawsze inna osoba niż autor.
+
+ – 2026-12-15 – Obchody w przeglądarce telefonu (iPhone / Safari)
 
 ### Dodano
 - Widok pracownika w panelu web (`/inspect`): lista obchodów, skan QR aparatem w przeglądarce (jsQR),

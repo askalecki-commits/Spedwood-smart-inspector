@@ -9,6 +9,10 @@ niezgodności (CAPA, 5 x Dlaczego), pulpit kierownika, dziennik audytowy, dane D
 Widok `/inspect` dla Safari/Chrome (skan QR aparatem, zdjęcia, kolejka offline), wdrożenie Vercel + Supabase
 jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na fizycznym iPhonie.
 
+## Etap 3/4 (część) – raporty i asystent AI ✅ (2026-12-15)
+- Raporty PDF / Excel / CSV, Pareto, trend tygodniowy.
+- Asystent AI: szkic instrukcji z notatek i zdjęć, tłumaczenia, propozycje checklist (zatwierdza zawsze człowiek).
+
 ## Etap 2 – powiadomienia, edytor zdjęć, instrukcje w aplikacji
 - Push FCM (Android) i APNs przez FCM (iOS): funkcja Edge rozsyłająca `notifications` z `push_status = 'pending'`.
 - Edytor zdjęć: strzałki, obszary, tekst, numeracja, kadrowanie, oznaczenie zagrożeń, porównanie OK/NOK.
@@ -17,15 +21,14 @@ jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na
 - Wideo w instrukcjach (nagrywanie w aplikacji).
 
 ## Etap 3 – raporty i analityka
-- Raporty PDF / Excel / CSV, Pareto niezgodności, trendy, wysyłka raportów e-mailem według harmonogramu.
+- Wysyłka raportów e-mailem według harmonogramu (raporty PDF / Excel / CSV są już gotowe).
 - Mapa zakładu z punktami i statusami.
 - Uniwersalny kreator formularzy audytów (rozszerzenie checklist o sekcje, wagi sekcji, szablony audytów).
 - Retencja danych (automatyczne usuwanie wg ustawień RODO), eksport danych firmy.
 - NFC jako dodatkowe potwierdzenie obecności.
 
 ## Etap 4 – AI
-- Asystent AI (dostawca konfigurowany przez zmienne środowiskowe): szkic instrukcji ze zdjęć, głosu lub tekstu,
-  tłumaczenia, generowanie checklist, import PDF/Word. Każdy szkic AI wymaga zatwierdzenia przez dwie osoby
+- Asystent AI – dalsza część: szkic z nagrania głosowego, import PDF/Word, podpowiedzi przyczyn przy niezgodnościach. Każdy szkic AI wymaga zatwierdzenia przez dwie osoby
   (już wymuszone w bazie dla `ai_generated`).
 
 ## Etap 5 – integracje i SaaS

@@ -1,4 +1,4 @@
-# Status projektu – 2026-12-15, etap 1 (MVP) + wersja przeglądarkowa dla iPhone'a
+# Status projektu – 2026-12-15, etap 1 (MVP) + wersja dla iPhone'a + raporty i asystent AI (0.3.0)
 
 ## Co działa i jak to sprawdzono
 
@@ -14,6 +14,8 @@
 | Aplikacja mobilna – logika offline i synchronizacji | gotowe | `flutter analyze` bez uwag, 23 testy jednostkowe, test synchronizacji na żywym serwerze (wysyłka zdjęć, idempotencja, zamknięcie obchodu, utworzenie niezgodności) |
 | Aplikacja mobilna – ekrany, aparat, skaner | napisane, **nieuruchomione na urządzeniu** | patrz niżej |
 | Obchody w przeglądarce telefonu (`/inspect`, Safari na iPhonie) | gotowe | test Playwright w emulacji iPhone 13 (WebKit-podobny widok, sztuczna kamera): logowanie pracownika, skan QR aparatem, blokada NOK bez komentarza, NOK ze zdjęciem → niezgodność na serwerze, zapis bez sieci i wysyłka po powrocie, zakończenie niepełnego obchodu z flagami anty-fraud. 4 testy vitest reguł walidacji. **Nie sprawdzono na fizycznym iPhonie.** |
+| Raporty (`/reports`): wskaźniki, Pareto punktów i działów, trend tygodniowy, listy; eksport PDF / Excel / CSV | gotowe | 7 testów pgTAP funkcji `report_summary` (sumy, uprawnienia, izolacja firm, zły okres), 4 testy vitest (okres w strefie firmy, Pareto, CSV z ochroną przed formułami), test Playwright: strona, PDF (obejrzany), Excel (6 arkuszy), oba CSV, odmowa dla pracownika (strona i eksport) |
+| Asystent AI: szkic instrukcji (notatki + do 3 zdjęć), tłumaczenie instrukcji, propozycje pozycji checklisty | gotowe w kodzie, **nie sprawdzone z prawdziwym modelem** | 3 testy vitest na modelu testowym (mapowanie odpowiedzi, tłumaczenie z zachowaniem kroków i zdjęć, porządkowanie checklisty), 7 testów pgTAP (szkic AI nie do zatwierdzenia przez autora nawet poza BHP, znacznika AI nie da się zdjąć, dziennik zapytań AI tylko do odczytu), test Playwright: karty AI widoczne dla edytora, błąd modelu kończy się czytelnym komunikatem. Kontener nie ma dostępu do AI Gateway, więc żadne prawdziwe zapytanie nie zostało wykonane. |
 | Automatyczne wdrożenie bazy przy buildzie Vercel (`scripts/deploy-db.mjs`) | gotowe | uruchomione na pustej bazie: 6 migracji, dane demo, 11 kont; drugie uruchomienie bez zmian; E2E przechodzi na tak wdrożonej bazie |
 
 ## Czego NIE dało się sprawdzić w tym środowisku
@@ -33,6 +35,11 @@
   (kolejka w IndexedDB). Safari może skasować dane strony po ok. 7 dniach nieużywania – niewysłane wpisy
   trzeba wysłać wcześniej (aplikacja pokazuje licznik „Do wysłania”).
 
+- **Asystent AI na produkcji** wymaga ustawienia `AI_GATEWAY_MODEL` w projekcie Vercel (oraz kredytów AI Gateway –
+  patrz [docs/INSTALL.md](docs/INSTALL.md#ai)). Bez tej zmiennej karty AI są ukryte (nie ma martwych przycisków).
+  Jakość szkiców zależy od wybranego modelu i nie była oceniana.
+- **Raporty e-mailem według harmonogramu** – jeszcze nie zrobione (etap 3, dalsza część).
+
 ## Wdrożenie demo (2026-12-15)
 Projekt Vercel (plan Hobby) z bazą Supabase Free we Frankfurcie, podłączoną przez integrację Vercel Marketplace.
 Każdy push do `main` wdraża panel i migracje bazy automatycznie.
@@ -43,4 +50,4 @@ w aplikacji, czasy skanów, minimalne czasy, nietypowa kolejność, pytania loso
 ale nie da pełnej gwarancji obecności. Silniejsze potwierdzenie: tagi NFC z kryptograficznym podpisem (etap 3).
 
 ## Następny etap
-Patrz [ROADMAP.md](ROADMAP.md): push FCM/APNs, edytor zdjęć z adnotacjami, asystent AI, raporty PDF/Excel/CSV.
+Patrz [ROADMAP.md](ROADMAP.md): push FCM/APNs, edytor zdjęć z adnotacjami, raporty e-mailem, mapa zakładu, import PDF/Word i głos dla AI.

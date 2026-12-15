@@ -3,9 +3,53 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "public": {
+  "graphql_public": {
           Tables: {
-            "assets": {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "ai_requests": {
+                  Row: {
+                    "created_at": string,"entity_id": string | null,"id": string,"input_tokens": number | null,"kind": string,"model": string,"ok": boolean,"org_id": string,"output_tokens": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"entity_id"?: string | null,"id"?: string,"input_tokens"?: number | null,"kind": string,"model": string,"ok"?: boolean,"org_id": string,"output_tokens"?: number | null,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"entity_id"?: string | null,"id"?: string,"input_tokens"?: number | null,"kind"?: string,"model"?: string,"ok"?: boolean,"org_id"?: string,"output_tokens"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_requests_org_id_fkey"
+      columns: ["org_id"]
+isOneToOne: false
+      referencedRelation: "organizations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ai_requests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"assets": {
                   Row: {
                     "active": boolean,"asset_type": string,"created_at": string,"department_id": string | null,"id": string,"inventory_no": string,"is_demo": boolean,"location_id": string | null,"manufacturer": string | null,"model": string | null,"name": string,"notes": string | null,"org_id": string,"photo_paths": (string)[],"production_year": number | null,"serial_no": string | null,"status": Database["public"]['Enums']["asset_status"],"updated_at": string
                   }
@@ -85,14 +129,14 @@ isOneToOne: false
                   ]
                 },"checklist_templates": {
                   Row: {
-                    "active": boolean,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"is_demo": boolean,"name": string,"org_id": string,"random_pool_draw": number,"standards": (string)[],"updated_at": string,"version": number
+                    "active": boolean,"ai_generated": boolean,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"is_demo": boolean,"name": string,"org_id": string,"random_pool_draw": number,"standards": (string)[],"updated_at": string,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name": string,"org_id": string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"ai_generated"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name": string,"org_id": string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
                   }
                   Update: {
-                    "active"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name"?: string,"org_id"?: string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"ai_generated"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name"?: string,"org_id"?: string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
                   }
                   Relationships: [
                     {
@@ -1130,6 +1174,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"report_summary":
+{ Args: { "p_department"?: string,"p_from": string,"p_org": string,"p_to": string }; Returns: Json
+                           },
 "resolve_qr":
 { Args: { "p_token": string }; Returns: {
               "entity_id": string,"entity_type": Database["public"]['Enums']["qr_entity_type"],"org_id": string,"qr_id": string,"replaced_by_token": string,"status": Database["public"]['Enums']["qr_status"],"title": string
@@ -1257,7 +1304,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
           Enums: {
             "app_language": ["pl", "en", "uk", "de"],"app_role": ["super_admin", "company_admin", "operations_director", "production_manager", "maintenance_manager", "hse_specialist", "quality_specialist", "auditor", "shift_leader", "worker", "read_only"],"asset_status": ["in_service", "maintenance", "out_of_service", "decommissioned"],"checklist_item_type": ["yes_no", "ok_nok", "single_choice", "multi_choice", "text", "number", "temperature", "pressure", "dimension", "rating", "photo", "signature", "qr_scan"],"instruction_category": ["workstation", "hse", "machine_operation", "production", "quality", "smed", "tpm", "five_s", "warehouse", "packing_loading", "emergency", "custom"],"instruction_status": ["draft", "in_review", "approved", "archived"],"issue_priority": ["low", "medium", "high", "critical"],"issue_status": ["open", "in_progress", "resolved", "verified", "closed", "rejected"],"location_kind": ["site", "building", "hall", "zone", "area", "warehouse", "outdoor", "office", "other"],"point_result_status": ["ok", "nok", "na", "needs_repair", "critical", "skipped"],"qr_entity_type": ["control_point", "asset", "location", "instruction"],"qr_status": ["active", "revoked"],"recurrence_kind": ["hourly", "daily", "per_shift", "weekly", "monthly", "weekdays", "before_production", "after_production", "ad_hoc"],"revision_status": ["draft", "in_review", "approved", "rejected", "superseded"],"scan_method": ["camera", "nfc"],"walk_status": ["planned", "in_progress", "completed", "incomplete", "missed", "cancelled"]
           }
