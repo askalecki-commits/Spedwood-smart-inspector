@@ -29,3 +29,9 @@ Aplikacja nie śledzi Twojej lokalizacji.
 4. Bez zasięgu wyniki zapisują się w telefonie („Do wysłania: N”) i wysyłają się same po powrocie sieci.
    Nie zamykaj obchodu i nie czyść danych Safari, zanim licznik nie spadnie do zera.
 5. Brak powiadomień push w tej wersji – nowe obchody widać po odświeżeniu listy.
+6. **Oznaczanie zdjęć**: po zrobieniu zdjęcia otwiera się edytor. Wybierz Strzałka / Ramka / Koło i rysuj palcem,
+   Tekst lub Numer – dotknij miejsca na zdjęciu. Kolor: kółka na dole, Cofnij usuwa ostatni znak.
+   **Gotowe** zapisuje zdjęcie z oznaczeniami, **Bez oznaczeń** – oryginał.
+7. **Instrukcje**: link „Instrukcje” w nagłówku. Wyszukaj albo zeskanuj kod maszyny, punktu lub instrukcji.
+   Przeczytaj i stuknij **Potwierdzam zapoznanie się z instrukcją**. W obchodzie punkt z przypisaną instrukcją ma
+   przycisk „📖 Instrukcja do tego punktu” (otwiera się w nowej karcie, wymaga internetu).

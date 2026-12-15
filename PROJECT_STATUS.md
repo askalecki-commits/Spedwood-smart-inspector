@@ -1,4 +1,4 @@
-# Status projektu – 2026-12-15, etap 1 (MVP) + wersja dla iPhone'a + raporty i asystent AI (0.3.0)
+# Status projektu – 2026-12-15, etap 1 (MVP) + wersja dla iPhone'a + raporty i asystent AI (0.3.0) + oznaczanie zdjęć i instrukcje na telefonie (0.4.0)
 
 ## Co działa i jak to sprawdzono
 
@@ -16,6 +16,8 @@
 | Obchody w przeglądarce telefonu (`/inspect`, Safari na iPhonie) | gotowe | test Playwright w emulacji iPhone 13 (WebKit-podobny widok, sztuczna kamera): logowanie pracownika, skan QR aparatem, blokada NOK bez komentarza, NOK ze zdjęciem → niezgodność na serwerze, zapis bez sieci i wysyłka po powrocie, zakończenie niepełnego obchodu z flagami anty-fraud. 4 testy vitest reguł walidacji. **Nie sprawdzono na fizycznym iPhonie.** |
 | Raporty (`/reports`): wskaźniki, Pareto punktów i działów, trend tygodniowy, listy; eksport PDF / Excel / CSV | gotowe | 7 testów pgTAP funkcji `report_summary` (sumy, uprawnienia, izolacja firm, zły okres), 4 testy vitest (okres w strefie firmy, Pareto, CSV z ochroną przed formułami), test Playwright: strona, PDF (obejrzany), Excel (6 arkuszy), oba CSV, odmowa dla pracownika (strona i eksport) |
 | Asystent AI: szkic instrukcji (notatki + do 3 zdjęć), tłumaczenie instrukcji, propozycje pozycji checklisty | gotowe w kodzie, **nie sprawdzone z prawdziwym modelem** | 3 testy vitest na modelu testowym (mapowanie odpowiedzi, tłumaczenie z zachowaniem kroków i zdjęć, porządkowanie checklisty), 7 testów pgTAP (szkic AI nie do zatwierdzenia przez autora nawet poza BHP, znacznika AI nie da się zdjąć, dziennik zapytań AI tylko do odczytu), test Playwright: karty AI widoczne dla edytora, błąd modelu kończy się czytelnym komunikatem. Kontener nie ma dostępu do AI Gateway, więc żadne prawdziwe zapytanie nie zostało wykonane. |
+| Telefon (Safari): edytor oznaczeń na zdjęciach (strzałka, ramka, koło, tekst, numer, kolory, cofnij) | gotowe | 3 testy vitest rysowania, test Playwright w emulacji iPhone 13: narysowanie wszystkich znaków, zapis NOK, pobranie wysłanego zdjęcia z serwera i sprawdzenie, że zawiera oznaczenia. **Nie sprawdzono na fizycznym iPhonie** (dotyk palcem). |
+| Telefon (Safari): instrukcje – lista, wyszukiwanie, skan kodu maszyny/punktu/instrukcji, potwierdzenie zapoznania | gotowe | test Playwright (iPhone 13): lista, widok instrukcji, potwierdzenie zapisane w bazie, skan kodu QR instrukcji aparatem otwiera właściwą instrukcję; E2E panelu bez zmian |
 | Automatyczne wdrożenie bazy przy buildzie Vercel (`scripts/deploy-db.mjs`) | gotowe | uruchomione na pustej bazie: 6 migracji, dane demo, 11 kont; drugie uruchomienie bez zmian; E2E przechodzi na tak wdrożonej bazie |
 
 ## Czego NIE dało się sprawdzić w tym środowisku
@@ -50,4 +52,4 @@ w aplikacji, czasy skanów, minimalne czasy, nietypowa kolejność, pytania loso
 ale nie da pełnej gwarancji obecności. Silniejsze potwierdzenie: tagi NFC z kryptograficznym podpisem (etap 3).
 
 ## Następny etap
-Patrz [ROADMAP.md](ROADMAP.md): push FCM/APNs, edytor zdjęć z adnotacjami, raporty e-mailem, mapa zakładu, import PDF/Word i głos dla AI.
+Patrz [ROADMAP.md](ROADMAP.md): push FCM/APNs, oznaczanie zdjęć i instrukcje w aplikacji Flutter, raporty e-mailem, mapa zakładu, import PDF/Word i głos dla AI.

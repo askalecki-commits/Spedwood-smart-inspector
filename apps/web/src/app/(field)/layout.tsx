@@ -12,6 +12,7 @@ export default async function FieldLayout({ children }: { children: React.ReactN
       <header className="flex items-center justify-between gap-2 bg-[#1f2933] px-4 py-3 text-white">
         <Link href="/inspect"><Logo className="text-sm" /></Link>
         <div className="flex items-center gap-3 text-sm">
+          <Link href="/inspect/instructions" className="underline">{t.field.instructions}</Link>
           {ctx.perms.has("reports.view") && <Link href="/dashboard" className="underline">{t.nav.dashboard}</Link>}
           <form action="/auth/signout" method="post"><button className="underline">{t.nav.logout}</button></form>
         </div>

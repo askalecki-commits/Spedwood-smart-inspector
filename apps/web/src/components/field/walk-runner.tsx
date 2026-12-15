@@ -223,6 +223,10 @@ function PointForm({ walk, cp, token, scannedAt, t, onCancel, onSaved }: {
         <h2 className="text-xl font-bold">{cp.code} · {cp.name}</h2>
         {cp.location && <p className="text-muted">{cp.location}</p>}
         {cp.description && <p className="mt-2">{cp.description}</p>}
+        {cp.instruction_id && (
+          <a href={`/inspect/instructions/${cp.instruction_id}`} target="_blank" rel="noopener"
+            className="mt-2 inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-border px-4 font-semibold">📖 {f.openInstruction}</a>
+        )}
         {!!cp.inspection_scope?.length && (
           <div className="mt-2"><p className="font-semibold">{f.scope}</p><ul className="list-disc pl-5">{cp.inspection_scope.map((s) => <li key={s}>{s}</li>)}</ul></div>
         )}
@@ -249,7 +253,7 @@ function PointForm({ walk, cp, token, scannedAt, t, onCancel, onSaved }: {
       <textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t.common.comment} rows={3}
         className={clsx("w-full rounded-lg border bg-surface p-3", status && PROBLEM.includes(status) && cp.require_comment_on_nok ? "border-nok" : "border-border")} />
       <div className="flex flex-wrap items-center gap-3">
-        <PhotoInput label={f.takePhoto} onPhoto={(b) => addPhoto(b)} />
+        <PhotoInput label={f.takePhoto} onPhoto={(b) => addPhoto(b)} annotate={f} />
         {photos.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={p.url} src={p.url} alt="" className="h-16 w-16 rounded-lg object-cover" onClick={() => setPhotos((x) => x.filter((y) => y !== p))} />
@@ -305,7 +309,7 @@ function AnswerField({ item, value, t, onChange, onPhoto, onScan }: {
         </div>
       );
       break;
-    case "photo": field = <div className="flex items-center gap-3"><PhotoInput label={f.takePhoto} onPhoto={onPhoto} />{value ? "✓" : null}</div>; break;
+    case "photo": field = <div className="flex items-center gap-3"><PhotoInput label={f.takePhoto} onPhoto={onPhoto} annotate={f} />{value ? "✓" : null}</div>; break;
     case "signature": field = <div><p className="text-sm">{f.signHere}</p><SignaturePad clearText={f.clear} onChange={(b) => (b ? onPhoto(b) : onChange(null))} /></div>; break;
     case "qr_scan": field = <button type="button" onClick={onScan} className="min-h-12 rounded-xl border-2 border-border px-4 font-semibold">{value ? `✓ ${String(value).slice(0, 12)}…` : f.scanCode}</button>; break;
     default: field = <textarea defaultValue={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} rows={2} className="w-full rounded-lg border border-border bg-surface p-3" />;

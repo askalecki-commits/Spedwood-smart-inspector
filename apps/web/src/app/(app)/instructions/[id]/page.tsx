@@ -13,7 +13,7 @@ import { fmtDateTime } from "@/lib/format";
 import { revisionTone } from "@/lib/status";
 import { MetaFields } from "../meta-fields";
 import { ContentEditor } from "./content-editor";
-import { InstructionView } from "./instruction-view";
+import { InstructionView } from "@/components/instruction-view";
 import { aiAvailable } from "@/lib/ai";
 import { AiForm } from "@/components/ai/ai-forms";
 import { aiDraftInstruction, aiTranslateInstruction } from "../../ai-actions";

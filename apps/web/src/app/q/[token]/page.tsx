@@ -17,6 +17,18 @@ export default async function QrResolve({ params }: { params: Promise<{ token: s
   const { data } = await supabase.rpc("resolve_qr", { p_token: token });
   const qr = data?.[0];
   if (qr && qr.status === "active") {
+    // field workers (no editing rights) get the phone views
+    const field = ctx.perms.has("walks.execute") && !ctx.perms.has("instructions.edit") && !ctx.perms.has("control_points.manage");
+    if (field) {
+      if (qr.entity_type === "instruction") redirect(`/inspect/instructions/${qr.entity_id}`);
+      if (qr.entity_type === "asset") redirect(`/inspect/instructions?asset=${qr.entity_id}`);
+      if (qr.entity_type === "control_point") {
+        const { data: cp } = await supabase.from("control_points").select("instruction_id, asset_id").eq("id", qr.entity_id).single();
+        if (cp?.instruction_id) redirect(`/inspect/instructions/${cp.instruction_id}`);
+        if (cp?.asset_id) redirect(`/inspect/instructions?asset=${cp.asset_id}`);
+      }
+      redirect("/inspect");
+    }
     if (qr.entity_type === "control_point") {
       const { data: cp } = await supabase.from("control_points").select("instruction_id").eq("id", qr.entity_id).single();
       // workers get the assigned instruction; managers the point card
