@@ -276,6 +276,7 @@ export const en: Dict = {
     textPrompt: "Type a note",
     annotHint: "Draw on the photo with your finger. Text and number: tap the spot.",
     add: "Add",
+    notPublished: "This instruction is not available on the phone yet: it has not been approved (it is a draft) or it was withdrawn. Tell your supervisor.",
     reasons: { skip_reason_required: "Enter a reason for skipping.", qr_mismatch: "The code does not match the point.", qr_revoked: "QR code revoked – tell your supervisor.", scan_required: "A camera scan is required.", timestamps_required: "Scan time missing.", invalid_timestamps: "Invalid time.", na_reason_required: "Enter a reason for N/A.", comment_required: "A comment is required for a nonconformity.", photo_required: "A photo is required.", required_answers_missing: "Answer all required questions.", ok_with_failed_answers: "Some answers failed – the result cannot be OK.", point_already_recorded: "This point was already recorded from another device.", other: "Error: {code}" },
   },
 };
