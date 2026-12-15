@@ -276,6 +276,7 @@ export const de: Dict = {
     textPrompt: "Notiz eingeben",
     annotHint: "Mit dem Finger auf das Foto zeichnen. Text und Nummer: Stelle antippen.",
     add: "Hinzufügen",
+    notPublished: "Diese Anweisung ist auf dem Telefon noch nicht verfügbar: Sie ist nicht freigegeben (Entwurf) oder wurde zurückgezogen. Bitte den Vorgesetzten informieren.",
     reasons: { skip_reason_required: "Grund angeben.", qr_mismatch: "Code passt nicht zum Punkt.", qr_revoked: "QR-Code gesperrt – Vorgesetzten informieren.", scan_required: "Kamerascan erforderlich.", timestamps_required: "Scanzeit fehlt.", invalid_timestamps: "Ungültige Zeit.", na_reason_required: "Begründung angeben.", comment_required: "Kommentar erforderlich.", photo_required: "Foto erforderlich.", required_answers_missing: "Alle Pflichtfragen beantworten.", ok_with_failed_answers: "Einige Antworten nicht i. O. – Ergebnis kann nicht OK sein.", point_already_recorded: "Punkt wurde bereits von einem anderen Gerät erfasst.", other: "Fehler: {code}" },
   },
 };

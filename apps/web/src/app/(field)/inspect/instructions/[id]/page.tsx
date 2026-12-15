@@ -22,12 +22,13 @@ export default async function FieldInstruction({ params, searchParams }: { param
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
   const { data: ins } = await supabase.from("instructions").select("id, doc_number, title, category, workstation, published_revision_id").eq("id", id).maybeSingle();
-  if (!ins?.published_revision_id) notFound();
+  // Workers see only approved instructions (RLS); a draft's QR code must explain itself instead of a bare 404.
+  if (!ins?.published_revision_id) return <Unavailable text={f.notPublished} back={f.instructions} />;
   const [{ data: rev }, { data: ack }] = await Promise.all([
     supabase.from("instruction_revisions").select("id, revision_no, content, approved_at").eq("id", ins.published_revision_id).eq("status", "approved").maybeSingle(),
     supabase.from("instruction_acknowledgements").select("acknowledged_at").eq("revision_id", ins.published_revision_id).eq("user_id", ctx.userId).maybeSingle(),
   ]);
-  if (!rev) notFound();
+  if (!rev) return <Unavailable text={f.notPublished} back={f.instructions} />;
   const content = contentSchema.parse(rev.content ?? {});
   const urls = await signUrls(contentPaths(content));
   return (
@@ -50,6 +51,15 @@ export default async function FieldInstruction({ params, searchParams }: { param
           </form>
         )}
       </div>
+    </div>
+  );
+}
+
+function Unavailable({ text, back }: { text: string; back: string }) {
+  return (
+    <div className="space-y-4 p-4">
+      <p role="alert" className="rounded-xl border-2 border-warn bg-warn/10 p-4 text-lg font-semibold">⚠ {text}</p>
+      <Link href="/inspect/instructions" className="text-brand underline">← {back}</Link>
     </div>
   );
 }

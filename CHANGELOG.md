@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.1] – 2026-12-15
+
+### Naprawiono
+- Kod QR instrukcji, która nie jest zatwierdzona (szkic), pokazywał pracownikowi błąd 404. Teraz telefon wyjaśnia, że
+  instrukcja nie jest jeszcze dostępna i trzeba zgłosić to przełożonemu.
+
 ## [0.4.0] – 2026-12-15 – Oznaczanie zdjęć i instrukcje na telefonie (Safari)
 
 ### Dodano

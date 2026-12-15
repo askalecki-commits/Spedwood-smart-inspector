@@ -275,6 +275,7 @@ export const pl = {
     textPrompt: "Wpisz opis",
     annotHint: "Rysuj palcem na zdjęciu. Tekst i numer: dotknij miejsca.",
     add: "Dodaj",
+    notPublished: "Ta instrukcja nie jest jeszcze dostępna na telefonie: nie została zatwierdzona (jest szkicem) albo została wycofana. Zgłoś to przełożonemu.",
     reasons: { skip_reason_required: "Podaj powód pominięcia.", qr_mismatch: "Kod nie pasuje do punktu.", qr_revoked: "Kod QR unieważniony – zgłoś przełożonemu.", scan_required: "Wymagany skan aparatem.", timestamps_required: "Brak czasu skanowania.", invalid_timestamps: "Nieprawidłowy czas.", na_reason_required: "Podaj uzasadnienie „nie dotyczy”.", comment_required: "Przy niezgodności wymagany jest komentarz.", photo_required: "Wymagane jest zdjęcie.", required_answers_missing: "Odpowiedz na wszystkie wymagane pytania.", ok_with_failed_answers: "Niektóre odpowiedzi są niezgodne – wynik nie może być OK.", point_already_recorded: "Ten punkt zapisano już z innego urządzenia.", other: "Błąd: {code}" },
   },
 };
