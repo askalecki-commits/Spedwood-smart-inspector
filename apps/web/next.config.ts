@@ -13,6 +13,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: false,
+  // Tailwind CSS v4 through its Turbopack loader (without this rule no utility classes are generated)
+  turbopack: { rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } } },
   output: "standalone",
   // trace from this app (not the monorepo root) so the standalone bundle is .next/standalone/server.js
   outputFileTracingRoot: path.join(import.meta.dirname),

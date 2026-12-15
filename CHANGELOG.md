@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0] – 2026-12-15 – Obchody w przeglądarce telefonu (iPhone / Safari)
+
+### Dodano
+- Widok pracownika w panelu web (`/inspect`): lista obchodów, skan QR aparatem w przeglądarce (jsQR),
+  wszystkie typy odpowiedzi, zdjęcia z aparatu, podpis palcem, wymagany komentarz i zdjęcie przy NOK,
+  kolejka offline (IndexedDB) i wysyłka przez `sync_walk`, zakończenie obchodu. Manifest PWA (ikona na ekranie głównym).
+- `apps/web/scripts/deploy-db.mjs`: przy buildzie na Vercelu wdraża migracje i (jeśli ustawiono `DEMO_PASSWORD`)
+  dane i konta demo. Obsługa zmiennych z integracji Vercel ↔ Supabase (`*_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
+
+### Naprawiono
+- Panel nie miał stylów (brak reguły Tailwind dla Turbopack) – od etapu 1. Teraz style są w buildzie.
+- `create-demo-users.mjs` aktualizuje hasło istniejących kont demo i obsługuje nowe klucze `sb_secret_…`.
+
 ## [0.1.0] – 2026-12-14 – Etap 1 (MVP)
 
 ### Dodano

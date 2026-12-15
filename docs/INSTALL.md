@@ -1,5 +1,20 @@
 # Instalacja i wdrożenie
 
+## 0. Najprościej: Vercel + Supabase (link do otwarcia na telefonie)
+
+1. vercel.com → konto Hobby (logowanie przez GitHub) → **Add New → Project** → importuj to repozytorium.
+2. **Root Directory**: `apps/web`. Zmienna środowiskowa `DEMO_PASSWORD` (min. 12 znaków) – hasło kont demo.
+   Bez niej baza dostaje tylko schemat, bez danych demo.
+3. W projekcie Vercel: **Storage → Create Database → Supabase** (region Frankfurt, plan Free) → podłącz do projektu.
+   Integracja sama ustawia `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`,
+   `POSTGRES_URL_NON_POOLING` itd. – nic nie wklejasz ręcznie.
+4. **Redeploy**. Skrypt `vercel-build` (`scripts/deploy-db.mjs`) wdraża migracje, dane demo i konta
+   `<rola>@demo.spedwood.local`, potem buduje panel. Adres kodów QR = `NEXT_PUBLIC_APP_URL` albo domena produkcyjna Vercel.
+5. Na iPhonie: otwórz `https://<projekt>.vercel.app`, zaloguj się `worker@demo.spedwood.local` i hasłem `DEMO_PASSWORD`.
+   Safari zapyta o dostęp do aparatu przy pierwszym skanie.
+
+Dla produkcji: nie ustawiaj `DEMO_PASSWORD` (lub usuń konta demo) i przejdź na płatne plany zgodnie z [COSTS.md](COSTS.md).
+
 ## 1. Środowisko lokalne (programista)
 Patrz [README](../README.md#szybki-start-lokalnie). Supabase CLI uruchamia całą bazę w Dockerze,
 stosuje migracje i dane DEMO.

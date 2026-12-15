@@ -16,6 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   const items: { href: string; label: string; perm?: Permission }[] = [
     { href: "/dashboard", label: t.nav.dashboard, perm: "reports.view" },
+    { href: "/inspect", label: t.field.nav, perm: "walks.execute" },
     { href: "/walks", label: t.nav.walks },
     { href: "/issues", label: t.nav.issues },
     { href: "/instructions", label: t.nav.instructions },

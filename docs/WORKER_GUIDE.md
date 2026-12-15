@@ -19,3 +19,13 @@
    (przed wylogowaniem aplikacja próbuje wysłać zaległe wpisy).
 
 Aplikacja nie śledzi Twojej lokalizacji.
+
+## Wersja w przeglądarce (iPhone / Safari, bez instalacji)
+
+1. Otwórz w Safari adres podany przez administratora i zaloguj się. Pracownik trafia od razu do **Moje obchody**.
+2. Wygodniej: **Udostępnij → Do ekranu początkowego** – pojawi się ikona jak aplikacja.
+3. Przy pierwszym skanie Safari zapyta o aparat – wybierz **Pozwól**. Jeśli odmówiłeś: `aA` w pasku adresu →
+   **Ustawienia witryny → Aparat → Pozwól**.
+4. Bez zasięgu wyniki zapisują się w telefonie („Do wysłania: N”) i wysyłają się same po powrocie sieci.
+   Nie zamykaj obchodu i nie czyść danych Safari, zanim licznik nie spadnie do zera.
+5. Brak powiadomień push w tej wersji – nowe obchody widać po odświeżeniu listy.

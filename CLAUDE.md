@@ -19,11 +19,18 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
 - Next.js: read `apps/web/node_modules/next/dist/docs/` before using framework APIs (v16: `proxy.ts`, async params).
   Flutter: use `package:material_ui` (the `flutter/material.dart` import is deprecated in this SDK).
 
+- Web field view `(field)/inspect` mirrors walk validation in `apps/web/src/lib/field-rules.ts` – third copy of the
+  reason codes (server, mobile `rules.dart`, web). Offline queue: `src/lib/field-queue.ts` (IndexedDB).
+- Tailwind v4 + Turbopack needs `turbopack.rules['*.css']` in `next.config.ts`; without it the build ships unstyled CSS
+  and E2E still passes – check a screenshot after touching build config.
+- Env names: ANON||PUBLISHABLE and SERVICE_ROLE||SECRET (see `src/lib/env.ts`) so the Vercel↔Supabase integration works.
+
 ## Commands
 - DB: `npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,mailpit`; `npx supabase test db`;
   after schema change regenerate types: `npx supabase gen types typescript --local > apps/web/src/lib/database.types.ts`.
 - Web: `npm run typecheck && npm run lint && npm test && npm run build` (in apps/web).
 - Mobile: `flutter analyze && flutter test` (in apps/mobile); live sync test: `SSI_LIVE=1 ... flutter test test/live`.
+- Vercel build: `npm run vercel-build` = `scripts/deploy-db.mjs` (migrations + demo data if DEMO_PASSWORD) + `next build`.
 - E2E: `node scripts/e2e-local.mjs` (needs running stack, demo users, web on :3000).
 - In this cloud container: start dockerd manually; set `SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`.
 
