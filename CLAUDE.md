@@ -33,6 +33,8 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
 - Real data: `create_organization` (super_admin anywhere) makes a non-demo org; `install_hse_fire_pack` content lives in
   `app.hse_fire_pack()` (SQL jsonb in migration 20261217000001) – Polish texts quote the exact field-UI button labels
   (`t.field.*`, `t.walk.results.*`): keep them in sync. Pack instructions are ai_generated, in_review, no human author.
+  Forklift pack (WOZ / BHP-WOZ, `app.forklift_pack()`, migration 20261217000002) is installed by `create_organization` and
+  the web `installHseFirePack` action next to the BHP/ppoż pack; quick-add route follows the type (`quick/route-select.tsx`).
   Quick add: `quick_add_control_points` uses `checklist_templates.code_prefix/default_instruction_id/default_point_seconds`.
 - Accounts: no Supabase e-mails (invite/magic link needed Supabase Site URL config and broke on prod). Service-role helpers in
   `src/lib/accounts.ts` (confirmed accounts; never-used password-less accounts get a password), short logins →

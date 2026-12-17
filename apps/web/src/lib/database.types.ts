@@ -1150,6 +1150,9 @@ isOneToOne: false
 "generate_walks_now":
 { Args: { "p_hours"?: number,"p_org": string }; Returns: number
                            },
+"install_forklift_pack":
+{ Args: { "p_org": string }; Returns: Json
+                           },
 "install_hse_fire_pack":
 { Args: { "p_org": string }; Returns: Json
                            },

@@ -100,7 +100,7 @@ export const pl = {
       photo: "Zdjęcie", signature: "Podpis", qr_scan: "Skan QR" },
   },
   instr: {
-    title: "Instrukcje", new: "Nowa instrukcja", docNumber: "Numer dokumentu", category: "Kategoria", workstation: "Stanowisko",
+    title: "Instrukcje", new: "Nowa instrukcja", docNumber: "Numer dokumentu", docNumberHint: "Numer podpowiadany wg kategorii (np. IB-001 dla BHP) – możesz go zmienić.", category: "Kategoria", workstation: "Stanowisko",
     purpose: "Cel instrukcji", steps: "Kroki", addStep: "Dodaj krok", stepTitle: "Tytuł kroku", stepDescription: "Opis czynności",
     warning: "Ostrzeżenie", goodExample: "Prawidłowe wykonanie", badExample: "Nieprawidłowe wykonanie", ppe: "Wymagane ŚOI (po przecinku)",
     hazards: "Zagrożenia (każde w nowej linii)", warnings: "Ostrzeżenia ogólne (każde w nowej linii)", videos: "Materiały wideo (linki lub pliki)",
@@ -290,7 +290,7 @@ export const pl = {
   starter: {
     title: "Prawdziwe dane firmy", createHelp: "Dane demo zostają nietknięte w osobnej firmie demonstracyjnej. Tutaj utworzysz osobną firmę na prawdziwe dane. Między firmami przełączasz się w menu (lista firm).",
     orgName: "Nazwa firmy", withPack: "Od razu dodaj pakiet „Obchód BHP i ppoż” (10 typów punktów z pytaniami i instrukcjami)", create: "Utwórz firmę",
-    installHelp: "Pakiet: 10 typów punktów BHP i ppoż (gaśnica, hydrant, wyjście ewakuacyjne, rozdzielnica, apteczka, maszyna, pył drzewny, drogi i wózki, regały, butle i ładowanie) z pytaniami, instrukcją dla pracownika i trasą „Obchód BHP i ppoż”.",
+    installHelp: "Pakiet: 10 typów punktów BHP i ppoż (gaśnica, hydrant, wyjście ewakuacyjne, rozdzielnica, apteczka, maszyna, pył drzewny, drogi i wózki, regały, butle i ładowanie) z pytaniami, instrukcją dla pracownika i trasą „Obchód BHP i ppoż” oraz codzienna kontrola wózka widłowego przez operatora (typ WOZ, instrukcja BHP-WOZ, trasa „Codzienna obsługa wózka widłowego”).",
     install: "Dodaj pakiet BHP i ppoż", installed: "Pakiet BHP i ppoż jest już dodany.",
     quick: "Szybkie dodawanie punktów", quickHelp: "Wybierz typ punktu i wpisz nazwy – jedna linia to jeden punkt, np. „Gaśnica przy bramie 1”. Każdy punkt dostanie kod (np. GAS-01), pytania, instrukcję i kod QR do wydruku.",
     type: "Typ punktu", names: "Nazwy punktów (jedna w linii)", location: "Miejsce, np. Hala palet (opcjonalnie)", route: "Dodaj do trasy obchodu", noRoute: "— nie dodawaj do trasy —",

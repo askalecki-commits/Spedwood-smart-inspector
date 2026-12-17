@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.5.3] – 2026-12-17
+
+### Dodano
+- Pakiet „Codzienna obsługa wózka widłowego” (prewencja dla operatorów): typ punktu WOZ z 20 pytaniami OK/NOK
+  (badanie UDT, ogumienie, koła, widły, maszt i łańcuchy, wycieki, zasilanie/LPG, osłony, pas, klakson, światła,
+  hamulce, kierownica, hydraulika, wyłącznik awaryjny), instrukcja BHP-WOZ (9 kroków, w tym „wózek niesprawny =
+  wózek stoi” i zasady bezpiecznej jazdy) i trasa „Codzienna obsługa wózka widłowego”. Treść przygotowana przez
+  Claude – czeka na zatwierdzenie przez człowieka. Instalowana z pakietem BHP i ppoż; istniejące prawdziwe firmy
+  z tym pakietem dostają ją przy wdrożeniu (migracja 20261217000002).
+- Szybkie dodawanie punktów: trasa dobiera się do typu punktu (WOZ → trasa wózków).
+
+## [0.5.2] – 2026-12-17
+
+### Dodano
+- Nowa instrukcja: numer dokumentu podpowiada się sam według kategorii – kolejny wolny numer w firmie
+  (np. IB-001, IB-002 dla BHP; IS-… obsługa maszyny, IP-… produkcyjna, IJ-… jakościowa, IA-… awaryjna).
+  Zmiana kategorii zmienia podpowiedź; wpisany ręcznie numer zostaje.
+
+
 ## [0.5.1] – 2026-12-17 – Dodawanie pracowników bez e-maila
 
 ### Naprawiono
