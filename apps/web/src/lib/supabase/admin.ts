@@ -3,8 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 import { adminKey } from "@/lib/env";
 
 /**
- * Service-role client. Used ONLY for sending invitation e-mails through Supabase Auth.
- * Returns null when SUPABASE_SERVICE_ROLE_KEY is not configured (the panel then shows link/code to hand over).
+ * Service-role client. Used ONLY for account management (lib/accounts.ts): confirmed accounts for invitations and for
+ * workers added by an administrator, password reset by an administrator. Callers check permissions first.
+ * Returns null when no admin key is configured (then the invitation falls back to a normal sign-up).
  */
 export function createAdminClient() {
   const key = adminKey();

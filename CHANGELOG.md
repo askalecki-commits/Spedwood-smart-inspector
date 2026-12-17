@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.1] – 2026-12-17 – Dodawanie pracowników bez e-maila
+
+### Naprawiono
+- Link z e-maila z zaproszeniem nie otwierał strony (e-mail Supabase prowadził na adres z ustawień projektu Supabase
+  i zakładał konto bez hasła). Panel nie wysyła już tego e-maila: zaproszenie to link + kod, a pracownik na stronie
+  zaproszenia ustawia hasło i od razu wchodzi – konto powstaje już potwierdzone. Konta bez hasła z wcześniejszych
+  e-maili są „naprawiane” przy przyjęciu zaproszenia.
+
+### Dodano
+- **Użytkownicy → Dodaj pracownika ręcznie**: imię i nazwisko, login (np. jan.kowalski) lub e-mail, hasło, rola, dział.
+  Konto działa od razu. Login bez „@” jest zapisywany jako adres w domenie `login.spedwood.local` (nic tam nie jest wysyłane).
+- **Ustaw hasło** przy pracowniku (np. zapomniane hasło) – tylko dla osób należących wyłącznie do tej firmy.
+- Logowanie: pole „E-mail lub login”. Po zalogowaniu pracownik trafia od razu do widoku obchodu.
+
+### Usunięto
+- Przycisk „Wyślij link logowania” (wymagał poprawnej konfiguracji adresów w Supabase; nie działał na produkcji).
+
+
 ## [0.5.0] – 2026-12-17 – Prawdziwe dane i pakiet „Obchód BHP i ppoż”
 
 ### Dodano

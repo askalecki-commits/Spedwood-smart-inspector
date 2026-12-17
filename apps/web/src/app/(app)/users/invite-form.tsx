@@ -20,7 +20,7 @@ export function InviteForm({ roles, departments, l }: { roles: Opt[]; department
       {state?.error && <Notice tone="nok">{state.error}</Notice>}
       {state?.link && (
         <div className="space-y-2 rounded-lg border-2 border-brand p-4">
-          <Notice tone={state.emailSent ? "ok" : "warn"}>{state.emailSent ? l.emailSent : l.emailNotSent}</Notice>
+          <Notice tone="ok">{l.linkHelp}</Notice>
           <div><div className="text-sm font-semibold text-muted">{l.link}</div><code className="block break-all rounded bg-surface-2 p-2">{state.link}</code></div>
           <div><div className="text-sm font-semibold text-muted">{l.code}</div><code className="block rounded bg-surface-2 p-2 text-2xl tracking-widest">{state.code}</code></div>
         </div>
