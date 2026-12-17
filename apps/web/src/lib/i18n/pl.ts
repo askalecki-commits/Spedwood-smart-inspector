@@ -100,7 +100,7 @@ export const pl = {
       photo: "Zdjęcie", signature: "Podpis", qr_scan: "Skan QR" },
   },
   instr: {
-    title: "Instrukcje", new: "Nowa instrukcja", docNumber: "Numer dokumentu", category: "Kategoria", workstation: "Stanowisko",
+    title: "Instrukcje", new: "Nowa instrukcja", docNumber: "Numer dokumentu", docNumberHint: "Numer podpowiadany wg kategorii (np. IB-001 dla BHP) – możesz go zmienić.", category: "Kategoria", workstation: "Stanowisko",
     purpose: "Cel instrukcji", steps: "Kroki", addStep: "Dodaj krok", stepTitle: "Tytuł kroku", stepDescription: "Opis czynności",
     warning: "Ostrzeżenie", goodExample: "Prawidłowe wykonanie", badExample: "Nieprawidłowe wykonanie", ppe: "Wymagane ŚOI (po przecinku)",
     hazards: "Zagrożenia (każde w nowej linii)", warnings: "Ostrzeżenia ogólne (każde w nowej linii)", videos: "Materiały wideo (linki lub pliki)",

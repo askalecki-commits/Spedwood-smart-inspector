@@ -101,7 +101,7 @@ export const de: Dict = {
       photo: "Foto", signature: "Unterschrift", qr_scan: "QR-Scan" },
   },
   instr: {
-    title: "Anweisungen", new: "Neue Anweisung", docNumber: "Dokumentnummer", category: "Kategorie", workstation: "Arbeitsplatz",
+    title: "Anweisungen", new: "Neue Anweisung", docNumber: "Dokumentnummer", docNumberHint: "Vorschlag nach Kategorie (z. B. IB-001 für Arbeitsschutz) – änderbar.", category: "Kategorie", workstation: "Arbeitsplatz",
     purpose: "Zweck", steps: "Schritte", addStep: "Schritt hinzufügen", stepTitle: "Titel des Schritts", stepDescription: "Beschreibung",
     warning: "Warnung", goodExample: "Richtige Ausführung", badExample: "Falsche Ausführung", ppe: "Erforderliche PSA (kommagetrennt)",
     hazards: "Gefährdungen (eine pro Zeile)", warnings: "Allgemeine Warnungen (eine pro Zeile)", videos: "Videos (Links oder Dateien)",

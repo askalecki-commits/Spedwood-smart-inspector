@@ -101,7 +101,7 @@ export const en: Dict = {
       photo: "Photo", signature: "Signature", qr_scan: "QR scan" },
   },
   instr: {
-    title: "Instructions", new: "New instruction", docNumber: "Document number", category: "Category", workstation: "Workstation",
+    title: "Instructions", new: "New instruction", docNumber: "Document number", docNumberHint: "Suggested from the category (e.g. IB-001 for OHS) – you can change it.", category: "Category", workstation: "Workstation",
     purpose: "Purpose", steps: "Steps", addStep: "Add step", stepTitle: "Step title", stepDescription: "Description",
     warning: "Warning", goodExample: "Correct execution", badExample: "Incorrect execution", ppe: "Required PPE (comma separated)",
     hazards: "Hazards (one per line)", warnings: "General warnings (one per line)", videos: "Videos (links or files)",

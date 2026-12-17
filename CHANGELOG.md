@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2] – 2026-12-17
+
+### Dodano
+- Nowa instrukcja: numer dokumentu podpowiada się sam według kategorii – kolejny wolny numer w firmie
+  (np. IB-001, IB-002 dla BHP; IS-… obsługa maszyny, IP-… produkcyjna, IJ-… jakościowa, IA-… awaryjna).
+  Zmiana kategorii zmienia podpowiedź; wpisany ręcznie numer zostaje.
+
+
 ## [0.5.1] – 2026-12-17 – Dodawanie pracowników bez e-maila
 
 ### Naprawiono
