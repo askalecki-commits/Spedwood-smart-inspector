@@ -20,6 +20,7 @@
 | Telefon (Safari): instrukcje – lista, wyszukiwanie, skan kodu maszyny/punktu/instrukcji, potwierdzenie zapoznania | gotowe | test Playwright (iPhone 13): lista, widok instrukcji, potwierdzenie zapisane w bazie, skan kodu QR instrukcji aparatem otwiera właściwą instrukcję; E2E panelu bez zmian |
 | Automatyczne wdrożenie bazy przy buildzie Vercel (`scripts/deploy-db.mjs`) | gotowe | uruchomione na pustej bazie: 6 migracji, dane demo, 11 kont; drugie uruchomienie bez zmian; E2E przechodzi na tak wdrożonej bazie |
 | Prawdziwa firma obok demo, pakiet „Obchód BHP i ppoż”, szybkie dodawanie punktów (0.5.0) | gotowe | 24 testy pgTAP (tylko superadministrator tworzy firmę, 10 typów + 11 instrukcji w stanie „do zatwierdzenia” bez autora-człowieka, ponowna instalacja nic nie zmienia, numeracja GAS-01…, kody QR, dopisanie do trasy, ponowne użycie miejsca, zatwierdzenie przez człowieka, odmowa dla obcej firmy); test Playwright: utworzenie firmy z ustawień, dodanie 3 punktów, wydruk QR z zaznaczonymi kodami, zatwierdzenie 3 instrukcji, obchód ad hoc, skan kodu GAS-01 sztuczną kamerą w emulacji iPhone 13 → ekran punktu z pytaniami i podpowiedziami → instrukcja punktu. **Treść pakietu nie była weryfikowana przez specjalistę BHP** – to szablon do dostosowania przed zatwierdzeniem. |
+| Konta pracowników bez e-maila (0.5.1): zaproszenie z ustawieniem hasła, ręczne dodanie loginem, ustawienie hasła przez administratora | gotowe | 3 testy vitest (loginy z polskimi znakami), test Playwright: dodanie „Jan Kowalski” → login jan.kowalski, zaproszenie dla adresu z martwym kontem bez hasła (jak po starym e-mailu) → ustawienie hasła na emulowanym iPhonie → widok obchodu, logowanie samym loginem, zmiana hasła przez administratora i logowanie nowym, zużyty link odrzucony; E2E i pgTAP bez zmian. **Na produkcji nie sprawdzone** (brak dostępu z kontenera). |
 
 ## Czego NIE dało się sprawdzić w tym środowisku
 
@@ -29,8 +30,9 @@
   Keychain/Keystore, podpis palcem, działanie bez zasięgu.
 - **Powiadomienia push (FCM/APNs).** Nie zaimplementowane w tym etapie. Powiadomienia działają w panelu web
   (lista, licznik, realtime). Kolumny `push_status` i tabela `devices.push_token` są przygotowane – etap 2.
-- **Wysyłka e-maili z zaproszeniami** działa tylko po ustawieniu `SUPABASE_SERVICE_ROLE_KEY` i SMTP w Supabase;
-  bez tego panel pokazuje link i kod jednorazowy do przekazania osobiście (to przetestowano).
+- **E-maile z zaproszeniami** nie są wysyłane (od 0.5.1): link i kod przekazuje się SMS-em lub komunikatorem.
+  Konta tworzy serwer kluczem administracyjnym Supabase (`SUPABASE_SECRET_KEY` z integracji Vercel); bez niego
+  zaproszenie przechodzi w zwykłą rejestrację z potwierdzeniem e-mail.
 - **Wygląd stron – poprawka 2026-12-15.** W etapie 1 panel był budowany **bez stylów** (brak reguły Tailwind dla
   Turbopack w `next.config.ts`); testy E2E tego nie wykryły, bo sprawdzały tylko odpowiedzi serwera. Naprawione,
   wygląd sprawdzony na zrzutach ekranu (iPhone: logowanie, obchód, formularz punktu; komputer: pulpit).

@@ -1,6 +1,6 @@
 # Instrukcja pracownika (aplikacja mobilna)
 
-1. **Logowanie** – e-mail i hasło z zaproszenia. Aplikacja pamięta logowanie.
+1. **Logowanie** – login (np. jan.kowalski) albo e-mail i hasło od przełożonego lub ustawione w zaproszeniu. Aplikacja pamięta logowanie.
 2. **Moje obchody** – lista obchodów na najbliższe 24 godziny z terminem i postępem. Pasek u góry pokazuje,
    kiedy była ostatnia synchronizacja i ile wpisów czeka na wysłanie.
 3. **Obchód** – lista punktów. Naciśnij **Skanuj kod QR punktu** i skieruj aparat na etykietę.

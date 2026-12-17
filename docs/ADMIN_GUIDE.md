@@ -15,8 +15,9 @@
 2. **Ustawienia → Zabezpieczenia**: minimalny czas obchodu (% czasu przewidywanego), minimalny czas kontroli punktu
    i między punktami, czas powiadomienia przed obchodem, eskalacja niezgodności, okresy przechowywania danych.
 3. **Struktura zakładu**: działy → lokalizacje (hale, strefy, magazyny) → maszyny → zmiany → zespoły.
-4. **Użytkownicy → Zaproś pracownika**: e-mail (jeśli skonfigurowano SMTP) albo link / kod jednorazowy do
-   przekazania osobiście. Rola decyduje o uprawnieniach. Dezaktywacja zachowuje historię.
+4. **Użytkownicy → Dodaj pracownika ręcznie**: imię i nazwisko, login (np. jan.kowalski) lub e-mail, hasło, rola –
+   konto działa od razu, przekaż login i hasło. Albo **Zaproś pracownika**: link / kod do przekazania SMS-em; pracownik
+   sam ustawia hasło. Zapomniane hasło: „Ustaw hasło” przy pracowniku. Rola decyduje o uprawnieniach. Dezaktywacja zachowuje historię.
 5. **Checklisty**: pytania (13 typów: tak/nie, OK/NOK, wybór, liczba, temperatura, ciśnienie, wymiar, ocena, tekst,
    zdjęcie, podpis, skan kodu…), zakresy min/max, pytania warunkowe, waga do punktacji, pula pytań losowych,
    „zdjęcie przy niezgodności”.
