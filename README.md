@@ -25,7 +25,7 @@ Wymagane: Docker, Node.js 22, (dla aplikacji mobilnej) Flutter 3.50+.
 ```bash
 npm ci                                   # Supabase CLI
 npx supabase start                       # baza + migracje + dane DEMO (supabase/seed.sql)
-npx supabase test db                     # 59 testów pgTAP (RLS, synchronizacja, anty-fraud, harmonogramy)
+npx supabase test db                     # 97 testów pgTAP (RLS, synchronizacja, anty-fraud, harmonogramy, AI, pakiet BHP/ppoż)
 
 # konta demo – hasło podajesz sam, nie jest zapisane w repozytorium
 npx supabase status -o env               # skopiuj ANON_KEY i SERVICE_ROLE_KEY

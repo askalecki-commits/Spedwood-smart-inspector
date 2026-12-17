@@ -1,4 +1,4 @@
-# Status projektu – 2026-12-15, etap 1 (MVP) + wersja dla iPhone'a + raporty i asystent AI (0.3.0) + oznaczanie zdjęć i instrukcje na telefonie (0.4.0)
+# Status projektu – 2026-12-17, etap 1 (MVP) + wersja dla iPhone'a + raporty i asystent AI (0.3.0) + oznaczanie zdjęć i instrukcje na telefonie (0.4.0) + prawdziwe dane i pakiet BHP/ppoż (0.5.0)
 
 ## Co działa i jak to sprawdzono
 
@@ -19,6 +19,7 @@
 | Telefon (Safari): edytor oznaczeń na zdjęciach (strzałka, ramka, koło, tekst, numer, kolory, cofnij) | gotowe | 3 testy vitest rysowania, test Playwright w emulacji iPhone 13: narysowanie wszystkich znaków, zapis NOK, pobranie wysłanego zdjęcia z serwera i sprawdzenie, że zawiera oznaczenia. **Nie sprawdzono na fizycznym iPhonie** (dotyk palcem). |
 | Telefon (Safari): instrukcje – lista, wyszukiwanie, skan kodu maszyny/punktu/instrukcji, potwierdzenie zapoznania | gotowe | test Playwright (iPhone 13): lista, widok instrukcji, potwierdzenie zapisane w bazie, skan kodu QR instrukcji aparatem otwiera właściwą instrukcję; E2E panelu bez zmian |
 | Automatyczne wdrożenie bazy przy buildzie Vercel (`scripts/deploy-db.mjs`) | gotowe | uruchomione na pustej bazie: 6 migracji, dane demo, 11 kont; drugie uruchomienie bez zmian; E2E przechodzi na tak wdrożonej bazie |
+| Prawdziwa firma obok demo, pakiet „Obchód BHP i ppoż”, szybkie dodawanie punktów (0.5.0) | gotowe | 24 testy pgTAP (tylko superadministrator tworzy firmę, 10 typów + 11 instrukcji w stanie „do zatwierdzenia” bez autora-człowieka, ponowna instalacja nic nie zmienia, numeracja GAS-01…, kody QR, dopisanie do trasy, ponowne użycie miejsca, zatwierdzenie przez człowieka, odmowa dla obcej firmy); test Playwright: utworzenie firmy z ustawień, dodanie 3 punktów, wydruk QR z zaznaczonymi kodami, zatwierdzenie 3 instrukcji, obchód ad hoc, skan kodu GAS-01 sztuczną kamerą w emulacji iPhone 13 → ekran punktu z pytaniami i podpowiedziami → instrukcja punktu. **Treść pakietu nie była weryfikowana przez specjalistę BHP** – to szablon do dostosowania przed zatwierdzeniem. |
 
 ## Czego NIE dało się sprawdzić w tym środowisku
 

@@ -16,6 +16,9 @@ jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na
 ## Etap 2 (część) – oznaczanie zdjęć i instrukcje w wersji Safari ✅ (2026-12-15)
 - Edytor oznaczeń zdjęć i instrukcje z potwierdzeniem zapoznania w widoku telefonu (`/inspect`).
 
+## Start na prawdziwych danych ✅ (2026-12-17)
+- Prawdziwa firma obok demo, pakiet „Obchód BHP i ppoż” (10 typów punktów, instrukcje do zatwierdzenia), szybkie dodawanie punktów.
+
 ## Etap 2 – powiadomienia, edytor zdjęć, instrukcje w aplikacji
 - Push FCM (Android) i APNs przez FCM (iOS): funkcja Edge rozsyłająca `notifications` z `push_status = 'pending'`.
 - Edytor zdjęć w aplikacji Flutter (w wersji Safari już jest); dalej: kadrowanie, porównanie OK/NOK.

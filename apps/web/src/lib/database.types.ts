@@ -129,14 +129,14 @@ isOneToOne: false
                   ]
                 },"checklist_templates": {
                   Row: {
-                    "active": boolean,"ai_generated": boolean,"created_at": string,"created_by": string | null,"description": string | null,"id": string,"is_demo": boolean,"name": string,"org_id": string,"random_pool_draw": number,"standards": (string)[],"updated_at": string,"version": number
+                    "active": boolean,"ai_generated": boolean,"code_prefix": string | null,"created_at": string,"created_by": string | null,"default_instruction_id": string | null,"default_point_seconds": number | null,"description": string | null,"id": string,"is_demo": boolean,"name": string,"org_id": string,"random_pool_draw": number,"standards": (string)[],"updated_at": string,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"ai_generated"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name": string,"org_id": string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"ai_generated"?: boolean,"code_prefix"?: string | null,"created_at"?: string,"created_by"?: string | null,"default_instruction_id"?: string | null,"default_point_seconds"?: number | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name": string,"org_id": string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
                   }
                   Update: {
-                    "active"?: boolean,"ai_generated"?: boolean,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name"?: string,"org_id"?: string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
+                    "active"?: boolean,"ai_generated"?: boolean,"code_prefix"?: string | null,"created_at"?: string,"created_by"?: string | null,"default_instruction_id"?: string | null,"default_point_seconds"?: number | null,"description"?: string | null,"id"?: string,"is_demo"?: boolean,"name"?: string,"org_id"?: string,"random_pool_draw"?: number,"standards"?: (string)[],"updated_at"?: string,"version"?: number
                   }
                   Relationships: [
                     {
@@ -144,6 +144,12 @@ isOneToOne: false
       columns: ["created_by"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "checklist_templates_default_instruction_id_fkey"
+      columns: ["default_instruction_id"]
+isOneToOne: false
+      referencedRelation: "instructions"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "checklist_templates_org_id_fkey"
@@ -1108,6 +1114,9 @@ isOneToOne: false
 "create_invitation":
 { Args: { "p_department"?: string,"p_email": string,"p_full_name": string,"p_org": string,"p_role": Database["public"]['Enums']["app_role"],"p_valid_days"?: number }; Returns: Json
                            },
+"create_organization":
+{ Args: { "p_install_pack"?: boolean,"p_name": string }; Returns: string
+                           },
 "dashboard_summary":
 { Args: { "p_from": string,"p_org": string,"p_to": string }; Returns: Json
                            },
@@ -1141,11 +1150,17 @@ isOneToOne: false
 "generate_walks_now":
 { Args: { "p_hours"?: number,"p_org": string }; Returns: number
                            },
+"install_hse_fire_pack":
+{ Args: { "p_org": string }; Returns: Json
+                           },
 "mark_qr_printed":
 { Args: { "p_ids": (string)[] }; Returns: number
                            },
 "my_walk_bundle":
 { Args: { "p_hours_ahead"?: number,"p_org": string }; Returns: Json
+                           },
+"quick_add_control_points":
+{ Args: { "p_location"?: string,"p_names": (string)[],"p_org": string,"p_template": string,"p_walk_template"?: string }; Returns: (string)[]
                            },
 "reject_instruction_revision":
 { Args: { "p_reason": string,"p_revision_id": string }; Returns: undefined

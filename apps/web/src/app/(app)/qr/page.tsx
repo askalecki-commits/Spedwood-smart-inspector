@@ -12,7 +12,7 @@ const hrefFor: Record<string, (id: string) => string> = {
   asset: (id) => `/structure/assets/${id}`, location: () => `/structure`,
 };
 
-export default async function QrPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+export default async function QrPage({ searchParams }: { searchParams: Promise<{ type?: string; unprinted?: string }> }) {
   const ctx = await requireContext("qr.manage");
   const t = getDict(ctx.lang);
   const sp = await searchParams;
@@ -47,7 +47,7 @@ export default async function QrPage({ searchParams }: { searchParams: Promise<{
         <Table head={["", t.qr.entity, t.qr.printCount, t.qr.lastPrinted, t.common.download]}>
           {rows.map((r) => (
             <tr key={r.id}>
-              <Td><input type="checkbox" name="ids" value={r.id} className="h-6 w-6" aria-label={r.title} /></Td>
+              <Td><input type="checkbox" name="ids" value={r.id} defaultChecked={sp.unprinted === "1" && r.print_count === 0} className="h-6 w-6" aria-label={r.title} /></Td>
               <Td><Link className="text-brand underline" href={hrefFor[type](r.entity_id)}>{r.title}</Link></Td>
               <Td>{r.print_count}</Td>
               <Td>{fmtDateTime(r.last_printed_at, ctx.lang)}</Td>

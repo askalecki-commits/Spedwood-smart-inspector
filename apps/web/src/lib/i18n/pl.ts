@@ -278,6 +278,16 @@ export const pl = {
     notPublished: "Ta instrukcja nie jest jeszcze dostępna na telefonie: nie została zatwierdzona (jest szkicem) albo została wycofana. Zgłoś to przełożonemu.",
     reasons: { skip_reason_required: "Podaj powód pominięcia.", qr_mismatch: "Kod nie pasuje do punktu.", qr_revoked: "Kod QR unieważniony – zgłoś przełożonemu.", scan_required: "Wymagany skan aparatem.", timestamps_required: "Brak czasu skanowania.", invalid_timestamps: "Nieprawidłowy czas.", na_reason_required: "Podaj uzasadnienie „nie dotyczy”.", comment_required: "Przy niezgodności wymagany jest komentarz.", photo_required: "Wymagane jest zdjęcie.", required_answers_missing: "Odpowiedz na wszystkie wymagane pytania.", ok_with_failed_answers: "Niektóre odpowiedzi są niezgodne – wynik nie może być OK.", point_already_recorded: "Ten punkt zapisano już z innego urządzenia.", other: "Błąd: {code}" },
   },
+  starter: {
+    title: "Prawdziwe dane firmy", createHelp: "Dane demo zostają nietknięte w osobnej firmie demonstracyjnej. Tutaj utworzysz osobną firmę na prawdziwe dane. Między firmami przełączasz się w menu (lista firm).",
+    orgName: "Nazwa firmy", withPack: "Od razu dodaj pakiet „Obchód BHP i ppoż” (10 typów punktów z pytaniami i instrukcjami)", create: "Utwórz firmę",
+    installHelp: "Pakiet: 10 typów punktów BHP i ppoż (gaśnica, hydrant, wyjście ewakuacyjne, rozdzielnica, apteczka, maszyna, pył drzewny, drogi i wózki, regały, butle i ładowanie) z pytaniami, instrukcją dla pracownika i trasą „Obchód BHP i ppoż”.",
+    install: "Dodaj pakiet BHP i ppoż", installed: "Pakiet BHP i ppoż jest już dodany.",
+    quick: "Szybkie dodawanie punktów", quickHelp: "Wybierz typ punktu i wpisz nazwy – jedna linia to jeden punkt, np. „Gaśnica przy bramie 1”. Każdy punkt dostanie kod (np. GAS-01), pytania, instrukcję i kod QR do wydruku.",
+    type: "Typ punktu", names: "Nazwy punktów (jedna w linii)", location: "Miejsce, np. Hala palet (opcjonalnie)", route: "Dodaj do trasy obchodu", noRoute: "— nie dodawaj do trasy —",
+    add: "Dodaj punkty", added: "Dodano punktów: {n}.", printQr: "Drukuj kody QR dodanych punktów",
+    approveHint: "Instrukcje z pakietu przygotował Claude na podstawie ogólnych przepisów BHP i ppoż. Przeczytaj je, popraw pod swój zakład i zatwierdź w zakładce Instrukcje – do tego czasu pracownik ich nie zobaczy.",
+  },
 };
 
 export type Dict = typeof pl;

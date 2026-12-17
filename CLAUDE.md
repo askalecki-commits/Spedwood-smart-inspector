@@ -30,6 +30,10 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
   made every page several transatlantic DB round trips (seconds per click).
 - Env names: ANON||PUBLISHABLE and SERVICE_ROLE||SECRET (see `src/lib/env.ts`) so the Vercel↔Supabase integration works.
 
+- Real data: `create_organization` (super_admin anywhere) makes a non-demo org; `install_hse_fire_pack` content lives in
+  `app.hse_fire_pack()` (SQL jsonb in migration 20261217000001) – Polish texts quote the exact field-UI button labels
+  (`t.field.*`, `t.walk.results.*`): keep them in sync. Pack instructions are ai_generated, in_review, no human author.
+  Quick add: `quick_add_control_points` uses `checklist_templates.code_prefix/default_instruction_id/default_point_seconds`.
 - AI: `src/lib/ai-core.ts` is pure (takes a model) and tested with `MockLanguageModelV4` from `ai/test`; server glue in
   `src/lib/ai.ts` + `app/(app)/ai-actions.ts`. Model = `AI_GATEWAY_MODEL` (no hardcoded IDs); AI UI hidden when unset.
   `ai_generated` is sticky (trigger) and forces four-eyes approval.

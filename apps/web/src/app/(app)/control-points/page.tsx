@@ -18,7 +18,12 @@ export default async function ControlPoints({ searchParams }: { searchParams: Pr
   const [{ data }, lk] = await Promise.all([q, lookups(ctx.org.org_id)]);
   return (
     <>
-      <PageHeader title={t.cp.title} actions={can(ctx, "control_points.manage") && <LinkButton href="/control-points/new">+ {t.cp.new}</LinkButton>} />
+      <PageHeader title={t.cp.title} actions={can(ctx, "control_points.manage") && (
+        <div className="flex flex-wrap gap-2">
+          <LinkButton variant="secondary" href="/control-points/quick">⚡ {t.starter.quick}</LinkButton>
+          <LinkButton href="/control-points/new">+ {t.cp.new}</LinkButton>
+        </div>
+      )} />
       <form className="mb-4 flex flex-wrap gap-2">
         <Input name="q" defaultValue={sp.q} placeholder={t.common.search} className="max-w-xs" />
         <Select name="dep" defaultValue={sp.dep ?? ""} className="max-w-xs">

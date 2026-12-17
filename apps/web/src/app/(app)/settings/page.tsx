@@ -6,7 +6,8 @@ import { Button, Card, Checkbox, Field, Input, PageHeader, Select } from "@/comp
 import { FormMessage } from "@/components/form-message";
 import { PhotoUpload } from "@/components/photo-upload";
 import { savePreferences } from "../actions";
-import { saveOrganization, saveOrgSettings } from "./actions";
+import { createRealOrganization, saveOrganization, saveOrgSettings } from "./actions";
+import Link from "next/link";
 import { aiAvailable, aiDailyLimit, aiModel, aiUsageToday } from "@/lib/ai";
 import { Notice } from "@/components/ui";
 
@@ -57,6 +58,20 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               </Field>
               <div><Button type="submit">{t.common.save}</Button></div>
             </form>
+          </Card>
+        )}
+
+        {ctx.memberships.some((m) => m.role === "super_admin") && (
+          <Card title={t.starter.title}>
+            <p className="mb-3 text-sm">{t.starter.createHelp}</p>
+            <form action={createRealOrganization} className="grid gap-3">
+              <Field label={t.starter.orgName}><Input name="name" required minLength={2} maxLength={200} /></Field>
+              <Checkbox name="with_pack" defaultChecked label={t.starter.withPack} />
+              <div><Button type="submit">{t.starter.create}</Button></div>
+            </form>
+            {can(ctx, "control_points.manage") && (
+              <p className="mt-3 text-sm"><Link className="font-semibold text-brand underline" href="/control-points/quick">⚡ {t.starter.quick} →</Link></p>
+            )}
           </Card>
         )}
 
