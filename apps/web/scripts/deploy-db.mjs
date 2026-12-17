@@ -32,8 +32,10 @@ if (process.env.VERCEL_ENV === "preview" && process.env.DEPLOY_DB_ON_PREVIEW !==
 }
 
 const u = new URL(dbUrl);
+// sslmode=disable: plain connection inside a private network (self-hosted stack, docker network "db" host)
+const noSsl = u.searchParams.get("sslmode") === "disable";
 for (const k of ["sslmode", "supa", "pgbouncer"]) u.searchParams.delete(k);
-const local = ["localhost", "127.0.0.1"].includes(u.hostname);
+const local = noSsl || ["localhost", "127.0.0.1"].includes(u.hostname);
 // Supabase serves its own CA chain; the connection is encrypted, certificate pinning is not configured here.
 const client = new pg.Client({ connectionString: u.toString(), ssl: local ? false : { rejectUnauthorized: false } });
 

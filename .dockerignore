@@ -1,0 +1,8 @@
+# Build context of deploy/selfhost/tools/Dockerfile (repository root)
+**/node_modules
+**/.next
+.git
+apps/mobile
+**/.env
+**/.env.*
+!**/.env.example

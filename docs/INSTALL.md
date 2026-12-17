@@ -68,8 +68,9 @@ Alternatywa: hosting Node.js / Vercel – `apps/web` to standardowa aplikacja Ne
 Patrz [MOBILE_BUILD.md](MOBILE_BUILD.md).
 
 ## 3. Wariant w pełni lokalny (serwer w zakładzie)
-Supabase można hostować samodzielnie (oficjalny `docker compose` Supabase). Wtedy: zastosuj migracje
-(`supabase db push --db-url ...`), skonfiguruj SMTP i kopie zapasowe bazy (pg_dump / WAL) we własnym zakresie.
+Gotowy pakiet: `deploy/selfhost/` (panel + własny Supabase + HTTPS w Dockerze, skrypt `spedwood.sh`: instalacja,
+kopie zapasowe, odtwarzanie, aktualizacja, przeniesienie danych z Supabase Cloud). Instrukcja krok po kroku dla
+informatyka, od maszyny wirtualnej Hyper-V na Windows Server: [SELF_HOSTING.md](SELF_HOSTING.md).
 
 ## 4. Kopie zapasowe i aktualizacje
 - Supabase Pro: codzienne kopie (7 dni); dla dłuższej historii – PITR lub własny pg_dump.

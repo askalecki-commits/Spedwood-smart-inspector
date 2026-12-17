@@ -1,0 +1,2 @@
+# Let's Encrypt: the DOMAIN must point (public DNS) at this server and ports 80/443 must be reachable from the internet.
+tls {$ACME_EMAIL}

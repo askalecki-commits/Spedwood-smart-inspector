@@ -1,0 +1,58 @@
+# Gateway of the self-hosted installation. One address serves the panel and the Supabase API paths,
+# so phones need a single HTTPS certificate (the camera for QR scanning works only over HTTPS).
+
+(supabase_api) {
+	# PostgREST schema description: not needed by the app
+	handle /rest/v1/ {
+		respond 403
+	}
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+	handle_path /storage/v1/* {
+		reverse_proxy storage:5000
+	}
+	# Realtime admin API stays closed; only the websocket is used (live refresh of lists)
+	handle /realtime/v1/api/* {
+		respond 403
+	}
+	handle_path /realtime/v1/* {
+		rewrite * /socket{path}
+		reverse_proxy realtime:4000 {
+			header_up Host realtime-dev.supabase-realtime
+		}
+	}
+}
+
+# Internal plain-HTTP entry for the web container (not published outside the Docker network).
+:8000 {
+	import supabase_api
+	handle {
+		respond 404
+	}
+}
+
+# Port 80: certificate of the internal CA for phones (TLS_MODE=internal), everything else -> HTTPS.
+http://{$DOMAIN} {
+	handle /spedwood-ca.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		redir {$PUBLIC_URL}{uri} permanent
+	}
+}
+
+https://{$DOMAIN} {
+	import /etc/caddy/tls-{$TLS_MODE}.caddy
+	encode zstd gzip
+	import supabase_api
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -1,0 +1,3 @@
+# Certificate from Caddy's own certificate authority (no internet needed).
+# Phones and computers must trust the CA once: http://<DOMAIN>/spedwood-ca.crt (see docs/SELF_HOSTING.md).
+tls internal

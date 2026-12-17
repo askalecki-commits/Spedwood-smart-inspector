@@ -47,7 +47,7 @@ flutter run --dart-define=SUPABASE_URL=http://<IP-komputera>:54321 --dart-define
 ## Dokumentacja
 
 - [Architektura](docs/ARCHITECTURE.md) · [Baza danych](docs/DATABASE.md) · [Bezpieczeństwo i anty-fraud](docs/SECURITY.md)
-- [Instalacja i wdrożenie](docs/INSTALL.md) · [Budowanie aplikacji iOS/Android, TestFlight, ABM, Google Play](docs/MOBILE_BUILD.md)
+- [Instalacja i wdrożenie](docs/INSTALL.md) · [Własny serwer firmy (Windows Server + Hyper-V)](docs/SELF_HOSTING.md) · [Budowanie aplikacji iOS/Android, TestFlight, ABM, Google Play](docs/MOBILE_BUILD.md)
 - [Instrukcja administratora](docs/ADMIN_GUIDE.md) · [Instrukcja pracownika](docs/WORKER_GUIDE.md)
 - [Koszty utrzymania](docs/COSTS.md) · [Plan rozwoju](ROADMAP.md) · [Zmiany](CHANGELOG.md)
 

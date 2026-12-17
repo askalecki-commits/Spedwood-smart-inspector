@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0] – 2026-12-17 – Instalacja na własnym serwerze firmy
+
+### Dodano
+- **Pakiet `deploy/selfhost/`**: cała aplikacja na serwerze firmy w Dockerze – panel, PostgreSQL 17 i usługi Supabase
+  (logowanie, API, realtime, pliki) oraz Caddy jako brama HTTPS pod jednym adresem. Certyfikat: własny urząd
+  certyfikacji serwera (bez internetu), certyfikat firmowy z plików albo Let's Encrypt.
+- **`spedwood.sh`**: `install` (generuje hasła i klucze, buduje, wgrywa strukturę bazy), `backup` (baza + zdjęcia,
+  rotacja, opcjonalna kopia na udział sieciowy), `install-backup-cron`, `restore`, `update`, `copy-from-cloud`
+  (przenosi wszystkie dane, konta z hasłami i zdjęcia z Supabase Cloud, porównuje liczby wierszy i plików).
+- **Instrukcja dla informatyka** [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md): Hyper-V na Windows Server, Ubuntu,
+  Docker, DNS, certyfikat na iPhonie/Androidzie/Windows, przeniesienie danych, kopie, aktualizacje.
+
+### Zmieniono
+- Serwer panelu może łączyć się z Supabase adresem wewnętrznym (`SUPABASE_INTERNAL_URL`), zachowując nazwę ciasteczka
+  sesji przeglądarki; bez tej zmiennej (Vercel) nic się nie zmienia.
+- `deploy-db.mjs` obsługuje `sslmode=disable` (baza w sieci Dockera); `e2e-local.mjs` działa z dowolnym adresem API.
+
 ## [0.5.1] – 2026-12-17 – Dodawanie pracowników bez e-maila
 
 ### Naprawiono

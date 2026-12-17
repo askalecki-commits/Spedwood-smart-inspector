@@ -19,6 +19,11 @@ jednym kliknięciem z automatyczną migracją bazy. Do zrobienia: sprawdzenie na
 ## Start na prawdziwych danych ✅ (2026-12-17)
 - Prawdziwa firma obok demo, pakiet „Obchód BHP i ppoż” (10 typów punktów, instrukcje do zatwierdzenia), szybkie dodawanie punktów.
 
+## Własny serwer firmy ✅ (2026-12-17)
+- Pakiet Docker (panel + Supabase + HTTPS), kopie zapasowe, aktualizacje, przeniesienie danych z chmury,
+  instrukcja dla Windows Server + Hyper-V. Do zrobienia przez firmę: instalacja na serwerze, przeniesienie danych,
+  wydruk kodów QR z nowym adresem, potem wyłączenie wersji w chmurze.
+
 ## Etap 2 – powiadomienia, edytor zdjęć, instrukcje w aplikacji
 - Push FCM (Android) i APNs przez FCM (iOS): funkcja Edge rozsyłająca `notifications` z `push_status = 'pending'`.
 - Edytor zdjęć w aplikacji Flutter (w wersji Safari już jest); dalej: kadrowanie, porównanie OK/NOK.
