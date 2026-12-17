@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.5.0] – 2026-12-17 – Prawdziwe dane i pakiet „Obchód BHP i ppoż”
+
+### Dodano
+- **Ustawienia → Prawdziwe dane firmy**: superadministrator tworzy osobną, prawdziwą firmę (nie demo) i od razu się do
+  niej przełącza. Dane demo zostają nietknięte w swojej firmie (RPC `create_organization`).
+- **Pakiet „Obchód BHP i ppoż”** (RPC `install_hse_fire_pack`, treść w `app.hse_fire_pack()`): 10 typów punktów
+  (gaśnica, hydrant wewnętrzny, wyjście i droga ewakuacyjna, rozdzielnica / wyłącznik prądu, apteczka, maszyna /
+  stanowisko, pył drzewny i odciągi, drogi komunikacyjne i wózki, regały i składowanie, butle gazowe i ładowanie wózków).
+  Każdy typ ma checklistę z podpowiedzią „jak sprawdzić” przy każdym pytaniu i instrukcję dla pracownika „co zrobić po
+  zeskanowaniu kodu”. Do tego instrukcja całego obchodu OB-BHP-00 i trasa „Obchód BHP i ppoż”.
+  Instrukcje przygotował Claude (znacznik AI) i czekają **do zatwierdzenia przez człowieka** – nic nie jest zatwierdzane automatycznie.
+- **Punkty kontrolne → Szybkie dodawanie punktów** (`/control-points/quick`, RPC `quick_add_control_points`):
+  typ punktu + lista nazw (jedna w linii) + miejsce → punkty z kodami (np. GAS-01), checklistą, instrukcją, kodem QR
+  i dopisaniem do trasy obchodu. Link „Drukuj kody QR” zaznacza wszystkie jeszcze niedrukowane kody.
+
+### Zmieniono
+- Bez zapisanego wyboru firmy aplikacja otwiera prawdziwą firmę zamiast demonstracyjnej.
+
+
 ## [0.4.2] – 2026-12-15
 
 ### Zmieniono

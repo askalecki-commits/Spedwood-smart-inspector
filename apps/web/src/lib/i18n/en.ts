@@ -279,4 +279,14 @@ export const en: Dict = {
     notPublished: "This instruction is not available on the phone yet: it has not been approved (it is a draft) or it was withdrawn. Tell your supervisor.",
     reasons: { skip_reason_required: "Enter a reason for skipping.", qr_mismatch: "The code does not match the point.", qr_revoked: "QR code revoked – tell your supervisor.", scan_required: "A camera scan is required.", timestamps_required: "Scan time missing.", invalid_timestamps: "Invalid time.", na_reason_required: "Enter a reason for N/A.", comment_required: "A comment is required for a nonconformity.", photo_required: "A photo is required.", required_answers_missing: "Answer all required questions.", ok_with_failed_answers: "Some answers failed – the result cannot be OK.", point_already_recorded: "This point was already recorded from another device.", other: "Error: {code}" },
   },
+  starter: {
+    title: "Real company data", createHelp: "Demo data stays untouched in a separate demo company. Here you create a separate company for real data. Switch between companies in the menu (company list).",
+    orgName: "Company name", withPack: "Add the “OHS and fire safety walk” pack right away (10 point types with questions and instructions)", create: "Create company",
+    installHelp: "Pack: 10 OHS and fire safety point types (extinguisher, hydrant, emergency exit, switchboard, first aid kit, machine, wood dust, traffic routes and forklifts, racks, gas cylinders and charging) with questions, a worker instruction and the “OHS and fire safety walk” route.",
+    install: "Add OHS and fire safety pack", installed: "The OHS and fire safety pack is already added.",
+    quick: "Quick add of control points", quickHelp: "Choose a point type and enter names – one line is one point, e.g. “Extinguisher at gate 1”. Each point gets a code (e.g. GAS-01), questions, an instruction and a printable QR code.",
+    type: "Point type", names: "Point names (one per line)", location: "Place, e.g. Pallet hall (optional)", route: "Add to walk route", noRoute: "— do not add to a route —",
+    add: "Add points", added: "Points added: {n}.", printQr: "Print QR codes of the added points",
+    approveHint: "The pack instructions were prepared by Claude from general OHS and fire safety rules. Read them, adapt them to your plant and approve them under Instructions – until then workers will not see them.",
+  },
 };

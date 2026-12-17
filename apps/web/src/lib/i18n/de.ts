@@ -279,4 +279,14 @@ export const de: Dict = {
     notPublished: "Diese Anweisung ist auf dem Telefon noch nicht verfügbar: Sie ist nicht freigegeben (Entwurf) oder wurde zurückgezogen. Bitte den Vorgesetzten informieren.",
     reasons: { skip_reason_required: "Grund angeben.", qr_mismatch: "Code passt nicht zum Punkt.", qr_revoked: "QR-Code gesperrt – Vorgesetzten informieren.", scan_required: "Kamerascan erforderlich.", timestamps_required: "Scanzeit fehlt.", invalid_timestamps: "Ungültige Zeit.", na_reason_required: "Begründung angeben.", comment_required: "Kommentar erforderlich.", photo_required: "Foto erforderlich.", required_answers_missing: "Alle Pflichtfragen beantworten.", ok_with_failed_answers: "Einige Antworten nicht i. O. – Ergebnis kann nicht OK sein.", point_already_recorded: "Punkt wurde bereits von einem anderen Gerät erfasst.", other: "Fehler: {code}" },
   },
+  starter: {
+    title: "Echte Firmendaten", createHelp: "Die Demodaten bleiben unverändert in einer eigenen Demo-Firma. Hier legen Sie eine eigene Firma für echte Daten an. Zwischen Firmen wechseln Sie im Menü (Firmenliste).",
+    orgName: "Firmenname", withPack: "Paket „Arbeitsschutz- und Brandschutzrundgang“ gleich hinzufügen (10 Punkttypen mit Fragen und Anweisungen)", create: "Firma anlegen",
+    installHelp: "Paket: 10 Punkttypen Arbeits- und Brandschutz (Feuerlöscher, Hydrant, Notausgang, Schaltschrank, Erste-Hilfe-Kasten, Maschine, Holzstaub, Verkehrswege und Stapler, Regale, Gasflaschen und Ladestation) mit Fragen, Arbeitsanweisung und Rundgang-Route.",
+    install: "Arbeits- und Brandschutzpaket hinzufügen", installed: "Das Paket ist bereits hinzugefügt.",
+    quick: "Kontrollpunkte schnell anlegen", quickHelp: "Punkttyp wählen und Namen eingeben – eine Zeile ist ein Punkt, z. B. „Feuerlöscher an Tor 1“. Jeder Punkt erhält einen Code (z. B. GAS-01), Fragen, eine Anweisung und einen druckbaren QR-Code.",
+    type: "Punkttyp", names: "Punktnamen (einer pro Zeile)", location: "Ort, z. B. Palettenhalle (optional)", route: "Zur Rundgang-Route hinzufügen", noRoute: "— keiner Route hinzufügen —",
+    add: "Punkte hinzufügen", added: "Hinzugefügte Punkte: {n}.", printQr: "QR-Codes der neuen Punkte drucken",
+    approveHint: "Die Anweisungen des Pakets hat Claude auf Basis allgemeiner Arbeits- und Brandschutzregeln vorbereitet. Lesen, an Ihr Werk anpassen und unter Anweisungen freigeben – bis dahin sehen Mitarbeiter sie nicht.",
+  },
 };

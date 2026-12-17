@@ -43,7 +43,8 @@ export const getContext = cache(async (): Promise<SessionContext | null> => {
     };
   }
   const wanted = (await cookies()).get(ORG_COOKIE)?.value;
-  const org = memberships.find((m) => m.org_id === wanted) ?? memberships[0];
+  // without a choice saved in the cookie prefer a real (non-demo) organization
+  const org = memberships.find((m) => m.org_id === wanted) ?? memberships.find((m) => !m.is_demo) ?? memberships[0];
   const { data: rp } = await supabase.from("role_permissions").select("permission").eq("role", org.role);
   return {
     userId: user.id,

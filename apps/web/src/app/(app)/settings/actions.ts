@@ -1,5 +1,8 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { ORG_COOKIE } from "@/lib/auth";
 import { z } from "zod";
 import { guard, fail, ok, parse, checkbox } from "@/lib/actions";
 
@@ -35,4 +38,24 @@ export async function saveOrgSettings(fd: FormData) {
   const { error } = await supabase.from("org_settings").update(v).eq("org_id", orgId);
   if (error) fail(back, error.message);
   revalidatePath(back); ok(back);
+}
+
+/** Super administrator creates a real (non-demo) organization next to the demo one and switches to it. */
+export async function createRealOrganization(fd: FormData) {
+  const { supabase } = await guard();
+  const v = parse(z.object({ name: z.string().trim().min(2).max(200), with_pack: checkbox }), fd, back);
+  const { data, error } = await supabase.rpc("create_organization", { p_name: v.name, p_install_pack: v.with_pack });
+  if (error || !data) fail(back, error?.message ?? "error");
+  (await cookies()).set(ORG_COOKIE, data as string, { path: "/", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365 });
+  revalidatePath("/", "layout");
+  redirect(v.with_pack ? "/control-points/quick" : "/dashboard");
+}
+
+/** Adds the "Obchód BHP i ppoż" starter pack to the active organization (idempotent). */
+export async function installHseFirePack() {
+  const { supabase, orgId } = await guard("checklists.manage");
+  const { error } = await supabase.rpc("install_hse_fire_pack", { p_org: orgId });
+  if (error) fail(back, error.message);
+  revalidatePath("/", "layout");
+  redirect("/control-points/quick");
 }

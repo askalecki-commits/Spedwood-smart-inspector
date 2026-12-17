@@ -1,5 +1,15 @@
 # Instrukcja administratora i kierownika (panel web)
 
+## Start na prawdziwych danych (najkrótsza droga)
+1. **Ustawienia → Prawdziwe dane firmy**: wpisz nazwę firmy, zostaw zaznaczony pakiet „Obchód BHP i ppoż”, „Utwórz firmę”.
+   Dane demo zostają w osobnej firmie; między firmami przełączasz się listą w menu.
+2. **Punkty kontrolne → Szybkie dodawanie punktów**: wybierz typ (np. „GAS · Gaśnica przenośna”), wpisz miejsce
+   i nazwy punktów – jedna w linii. Powtórz dla każdego typu. Punkty trafiają do trasy „Obchód BHP i ppoż”.
+3. **Instrukcje**: przeczytaj instrukcje z pakietu (oznaczone AI), popraw pod zakład i **zatwierdź**. Do tego czasu
+   pracownik ich nie widzi na telefonie.
+4. **Kody QR** (link „Drukuj kody QR” po dodaniu punktów): arkusz A4, naklej przy punktach.
+5. **Obchody → Nowy obchód** (trasa „Obchód BHP i ppoż”, osoba, termin) – albo harmonogram.
+
 ## Pierwsza konfiguracja (kolejność)
 1. **Ustawienia → Firma**: nazwa, strefa czasowa, język domyślny, logo (trafia na PDF instrukcji i etykiety QR).
 2. **Ustawienia → Zabezpieczenia**: minimalny czas obchodu (% czasu przewidywanego), minimalny czas kontroli punktu
@@ -49,4 +59,5 @@ potwierdzenia zapoznania pracowników. Zmiana = nowa rewizja (historia zachowana
 
 ## Dane DEMO
 Organizacja „SPEDWOOD [DEMO]” zawiera przykładowe dane oznaczone „[DEMO]”. Wymagają one dostosowania
-do rzeczywistych warunków zakładu przed użyciem produkcyjnym.
+do rzeczywistych warunków zakładu przed użyciem produkcyjnym. Do pracy na prawdziwych danych utwórz osobną firmę
+(patrz „Start na prawdziwych danych”) – demo pozostaje bez zmian.
