@@ -7,6 +7,7 @@ import { Button, Card, Field, Input, LinkButton, Notice, PageHeader, Select, Tex
 import { FormMessage } from "@/components/form-message";
 import { quickAddControlPoints } from "../actions";
 import { installHseFirePack } from "../../settings/actions";
+import { RouteSelect } from "./route-select";
 
 export const metadata = { title: "Szybkie dodawanie punktów" };
 
@@ -23,12 +24,17 @@ export default async function QuickAdd({ searchParams }: {
     supabase.from("checklist_templates").select("id, name, code_prefix").eq("org_id", org).eq("active", true).order("name"),
     supabase.from("walk_templates").select("id, name").eq("org_id", org).eq("active", true).order("name"),
     supabase.from("instructions").select("id, status").eq("org_id", org).in("doc_number",
-      ["OB-BHP-00", "BHP-GAS", "BHP-HYD", "BHP-EWA", "BHP-ROZ", "BHP-APT", "BHP-MAS", "PPOZ-PYL", "BHP-KOM", "BHP-REG", "PPOZ-LPG"]),
+      ["OB-BHP-00", "BHP-GAS", "BHP-HYD", "BHP-EWA", "BHP-ROZ", "BHP-APT", "BHP-MAS", "PPOZ-PYL", "BHP-KOM", "BHP-REG", "PPOZ-LPG", "BHP-WOZ"]),
   ]);
   const types = [...(tpls ?? [])].sort((a, b) => Number(!a.code_prefix) - Number(!b.code_prefix) || a.name.localeCompare(b.name));
   const hasPack = (pack ?? []).length > 0;
   const unapproved = (pack ?? []).filter((i) => i.status !== "approved").length;
-  const defRoute = sp.route ?? routes?.find((r) => r.name === "Obchód BHP i ppoż")?.id ?? "";
+  const hseRoute = routes?.find((r) => r.name === "Obchód BHP i ppoż")?.id ?? "";
+  const forkliftRoute = routes?.find((r) => r.name === "Codzienna obsługa wózka widłowego")?.id;
+  // pack point types go to their pack's route (forklifts are checked by their operator, not on the BHP walk)
+  const byTemplate: Record<string, string> = Object.fromEntries((tpls ?? []).filter((x) => x.code_prefix)
+    .map((x) => [x.id, x.code_prefix === "WOZ" && forkliftRoute ? forkliftRoute : hseRoute]));
+  const defRoute = sp.route ?? (sp.tpl && byTemplate[sp.tpl] !== undefined ? byTemplate[sp.tpl] : hseRoute);
 
   return (
     <>
@@ -63,10 +69,7 @@ export default async function QuickAdd({ searchParams }: {
             </Field>
             {can(ctx, "walks.manage") && (
               <Field label={s.route}>
-                <Select name="walk_template_id" defaultValue={defRoute}>
-                  <option value="">{s.noRoute}</option>
-                  {(routes ?? []).map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-                </Select>
+                <RouteSelect routes={routes ?? []} byTemplate={byTemplate} initial={defRoute} noRoute={s.noRoute} />
               </Field>
             )}
             <div className="flex items-end"><Button type="submit">{s.add}</Button></div>

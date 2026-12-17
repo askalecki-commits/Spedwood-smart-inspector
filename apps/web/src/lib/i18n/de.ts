@@ -291,7 +291,7 @@ export const de: Dict = {
   starter: {
     title: "Echte Firmendaten", createHelp: "Die Demodaten bleiben unverändert in einer eigenen Demo-Firma. Hier legen Sie eine eigene Firma für echte Daten an. Zwischen Firmen wechseln Sie im Menü (Firmenliste).",
     orgName: "Firmenname", withPack: "Paket „Arbeitsschutz- und Brandschutzrundgang“ gleich hinzufügen (10 Punkttypen mit Fragen und Anweisungen)", create: "Firma anlegen",
-    installHelp: "Paket: 10 Punkttypen Arbeits- und Brandschutz (Feuerlöscher, Hydrant, Notausgang, Schaltschrank, Erste-Hilfe-Kasten, Maschine, Holzstaub, Verkehrswege und Stapler, Regale, Gasflaschen und Ladestation) mit Fragen, Arbeitsanweisung und Rundgang-Route.",
+    installHelp: "Paket: 10 Punkttypen Arbeits- und Brandschutz (Feuerlöscher, Hydrant, Notausgang, Schaltschrank, Erste-Hilfe-Kasten, Maschine, Holzstaub, Verkehrswege und Stapler, Regale, Gasflaschen und Ladestation) mit Fragen, Arbeitsanweisung, Rundgang-Route sowie die tägliche Staplerprüfung durch den Fahrer (Typ WOZ, Anweisung BHP-WOZ).",
     install: "Arbeits- und Brandschutzpaket hinzufügen", installed: "Das Paket ist bereits hinzugefügt.",
     quick: "Kontrollpunkte schnell anlegen", quickHelp: "Punkttyp wählen und Namen eingeben – eine Zeile ist ein Punkt, z. B. „Feuerlöscher an Tor 1“. Jeder Punkt erhält einen Code (z. B. GAS-01), Fragen, eine Anweisung und einen druckbaren QR-Code.",
     type: "Punkttyp", names: "Punktnamen (einer pro Zeile)", location: "Ort, z. B. Palettenhalle (optional)", route: "Zur Rundgang-Route hinzufügen", noRoute: "— keiner Route hinzufügen —",

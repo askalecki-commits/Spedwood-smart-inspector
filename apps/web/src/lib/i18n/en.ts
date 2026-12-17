@@ -291,7 +291,7 @@ export const en: Dict = {
   starter: {
     title: "Real company data", createHelp: "Demo data stays untouched in a separate demo company. Here you create a separate company for real data. Switch between companies in the menu (company list).",
     orgName: "Company name", withPack: "Add the “OHS and fire safety walk” pack right away (10 point types with questions and instructions)", create: "Create company",
-    installHelp: "Pack: 10 OHS and fire safety point types (extinguisher, hydrant, emergency exit, switchboard, first aid kit, machine, wood dust, traffic routes and forklifts, racks, gas cylinders and charging) with questions, a worker instruction and the “OHS and fire safety walk” route.",
+    installHelp: "Pack: 10 OHS and fire safety point types (extinguisher, hydrant, emergency exit, switchboard, first aid kit, machine, wood dust, traffic routes and forklifts, racks, gas cylinders and charging) with questions, a worker instruction and the “OHS and fire safety walk” route, plus the forklift operator's daily check (type WOZ, instruction BHP-WOZ, “Forklift daily check” route).",
     install: "Add OHS and fire safety pack", installed: "The OHS and fire safety pack is already added.",
     quick: "Quick add of control points", quickHelp: "Choose a point type and enter names – one line is one point, e.g. “Extinguisher at gate 1”. Each point gets a code (e.g. GAS-01), questions, an instruction and a printable QR code.",
     type: "Point type", names: "Point names (one per line)", location: "Place, e.g. Pallet hall (optional)", route: "Add to walk route", noRoute: "— do not add to a route —",

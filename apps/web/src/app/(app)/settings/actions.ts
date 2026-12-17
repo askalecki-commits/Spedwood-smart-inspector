@@ -56,6 +56,8 @@ export async function installHseFirePack() {
   const { supabase, orgId } = await guard("checklists.manage");
   const { error } = await supabase.rpc("install_hse_fire_pack", { p_org: orgId });
   if (error) fail(back, error.message);
+  const { error: e2 } = await supabase.rpc("install_forklift_pack", { p_org: orgId });
+  if (e2) fail(back, e2.message);
   revalidatePath("/", "layout");
   redirect("/control-points/quick");
 }

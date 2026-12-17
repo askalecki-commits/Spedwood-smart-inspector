@@ -10,6 +10,16 @@
 4. **Kody QR** (link „Drukuj kody QR” po dodaniu punktów): arkusz A4, naklej przy punktach.
 5. **Obchody → Nowy obchód** (trasa „Obchód BHP i ppoż”, osoba, termin) – albo harmonogram.
 
+### Wózki widłowe – codzienna kontrola przez operatora
+- Pakiet zawiera typ punktu **WOZ · Wózek widłowy – obsługa codzienna** (20 pytań OK/NOK z podpowiedziami),
+  instrukcję **BHP-WOZ** „Codzienna obsługa wózka widłowego – kontrola przed pracą” i trasę
+  „Codzienna obsługa wózka widłowego”. Firmy założone wcześniej z pakietem BHP i ppoż dostały go automatycznie.
+- Szybkie dodawanie: typ WOZ, nazwy wózków (np. „Wózek Linde H25 nr 1”) – trasa przełącza się sama na
+  „Codzienna obsługa wózka widłowego”. Kod QR naklej na wózku (np. przy fotelu operatora).
+- Instrukcję BHP-WOZ porównaj z instrukcją producenta wózków i zatwierdź (zatwierdza człowiek, nie AI).
+- Gdy każdy wózek ma innego operatora: trasa z jednym wózkiem na operatora (Trasy → nowa trasa, punkt WOZ-xx)
+  i **Harmonogram** „co zmianę” przypisany do tego operatora. Wynik „Zagrożenie krytyczne” = wózek nie wyjeżdża.
+
 ## Pierwsza konfiguracja (kolejność)
 1. **Ustawienia → Firma**: nazwa, strefa czasowa, język domyślny, logo (trafia na PDF instrukcji i etykiety QR).
 2. **Ustawienia → Zabezpieczenia**: minimalny czas obchodu (% czasu przewidywanego), minimalny czas kontroli punktu
