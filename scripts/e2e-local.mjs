@@ -17,6 +17,8 @@ const PW = process.env.DEMO_PASSWORD;
 const APP = process.env.APP_URL ?? "http://localhost:3000";
 const DOMAIN = process.env.DEMO_EMAIL_DOMAIN ?? "demo.spedwood.local";
 const ORG = "5e0d0000-0000-4000-8000-000000000001";
+// auth cookie name used by supabase-js for this API address (sb-<first host label>-auth-token)
+const COOKIE = `sb-${new URL(API).hostname.split(".")[0]}-auth-token`;
 if (!ANON || !PW) { console.error("Set SUPABASE_ANON_KEY and DEMO_PASSWORD."); process.exit(1); }
 
 let failures = 0;
@@ -29,7 +31,7 @@ async function login(role) {
   if (!s.access_token) throw new Error(`login ${role}: ${JSON.stringify(s)}`);
   const h = { apikey: ANON, Authorization: `Bearer ${s.access_token}` };
   const val = "base64-" + Buffer.from(JSON.stringify(s)).toString("base64url");
-  const cookie = val.length > 3180 ? val.match(/.{1,3180}/g).map((c, i) => `sb-127-auth-token.${i}=${c}`).join("; ") : `sb-127-auth-token=${val}`;
+  const cookie = val.length > 3180 ? val.match(/.{1,3180}/g).map((c, i) => `${COOKIE}.${i}=${c}`).join("; ") : `${COOKIE}=${val}`;
   return {
     id: s.user.id, cookie,
     async rpc(fn, args) {

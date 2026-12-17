@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import { adminKey } from "@/lib/env";
+import { adminKey, serverSupabaseUrl } from "@/lib/env";
 
 /**
  * Service-role client. Used ONLY for account management (lib/accounts.ts): confirmed accounts for invitations and for
@@ -9,7 +9,7 @@ import { adminKey } from "@/lib/env";
  */
 export function createAdminClient() {
   const key = adminKey();
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = serverSupabaseUrl();
   if (!key || !url) return null;
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

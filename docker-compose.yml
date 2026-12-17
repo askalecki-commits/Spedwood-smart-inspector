@@ -1,5 +1,5 @@
 # Web panel container. The database/auth/storage run on Supabase (Supabase Cloud, or a
-# self-hosted Supabase stack – see docs/INSTALL.md). Values come from .env (not committed).
+# self-hosted Supabase stack). Complete installation on a company server: deploy/selfhost + docs/SELF_HOSTING.md.
 services:
   web:
     build:

@@ -43,6 +43,13 @@ Monorepo: `supabase/` (Postgres schema, RLS, RPC, pgTAP tests, demo seed), `apps
 - Reports: data from RPC `report_summary`; exports in `app/api/reports/export/route.ts`. Excel sheet names must pass
   `safe()` (no `*?:\/[]`, ≤31 chars) or exceljs throws.
 
+- Self-hosting: `deploy/selfhost/` (compose: supabase/postgres + gotrue + postgrest + realtime + storage-api, Caddy
+  replaces Kong/Envoy and routes `/auth|rest|storage|realtime/v1`; internal `:8000` for the web container).
+  `spedwood.sh` keeps state in `SPEDWOOD_HOME` (/srv/spedwood). Web server uses `SUPABASE_INTERNAL_URL` +
+  `serverCookieOptions()` (cookie name from the public URL) – keep both in proxy.ts, supabase/server.ts, admin.ts.
+  DB init SQL needs webhooks.sql (roles.sql references supabase_functions_admin). Guide: docs/SELF_HOSTING.md.
+  Container testing: docker build needs the proxy CA injected (temporary Dockerfile copy), then `SPEDWOOD_SKIP_BUILD=1`.
+
 ## Commands
 - DB: `npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,supavisor,mailpit`; `npx supabase test db`;
   after schema change regenerate types: `npx supabase gen types typescript --local > apps/web/src/lib/database.types.ts`.

@@ -27,6 +27,30 @@ export function publicKey() {
   return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 }
 
+/**
+ * Supabase URL used by server code (server components, route handlers, proxy). On a self-hosted install the browser
+ * talks to the public HTTPS address, while the server reaches Supabase over the internal Docker network
+ * (SUPABASE_INTERNAL_URL, e.g. http://gateway:8000): no hairpin through the company DNS and no need for the
+ * Node runtime to trust the company/internal certificate authority.
+ */
+export function serverSupabaseUrl() {
+  return process.env.SUPABASE_INTERNAL_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+}
+
+/**
+ * Cookie options for server clients. supabase-js derives the auth cookie name from the Supabase URL host; when the
+ * server uses an internal URL it must still read/write the cookie the browser client (public URL) uses.
+ */
+export function serverCookieOptions(): { name: string } | undefined {
+  if (!process.env.SUPABASE_INTERNAL_URL || !process.env.NEXT_PUBLIC_SUPABASE_URL) return undefined;
+  return { name: authCookieName(process.env.NEXT_PUBLIC_SUPABASE_URL) };
+}
+
+/** Same rule as supabase-js' default storage key: `sb-<first label of the host>-auth-token`. */
+export function authCookieName(supabaseUrl: string) {
+  return `sb-${new URL(supabaseUrl).hostname.split(".")[0]}-auth-token`;
+}
+
 /** Server-only admin key (optional). The integration names it SUPABASE_SECRET_KEY. */
 export function adminKey() {
   return process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;

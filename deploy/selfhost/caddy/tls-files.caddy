@@ -1,0 +1,2 @@
+# Company certificate: put the full chain and the private key (PEM) in <SPEDWOOD_HOME>/certs/
+tls /certs/cert.pem /certs/key.pem
